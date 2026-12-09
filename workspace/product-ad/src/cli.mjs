@@ -252,8 +252,8 @@ const commands = {
 
   // login <account>: opens that account's Chrome so the user can sign in by hand.
   async login(account) {
-    if (!['main', 'tiktok', 'instagram', 'youtube'].includes(account) && !cfg.accounts.some((a) => a.id === account)) die(`unknown account; use one of: ${cfg.accounts.map((a) => a.id).join(', ')}`);
-    const port = await launchChrome(cfg, account, account === 'tiktok' ? cfg.tiktok.uploadUrl : account === 'instagram' ? 'https://www.instagram.com/' : account === 'youtube' ? 'https://studio.youtube.com/' : account === 'main' ? 'https://drive.google.com/' : cfg.flowUrl);
+    if (!['main', 'tiktok', 'instagram', 'youtube', 'vidogrid'].includes(account) && !cfg.accounts.some((a) => a.id === account)) die(`unknown account; use one of: ${cfg.accounts.map((a) => a.id).join(', ')}, vidogrid`);
+    const port = await launchChrome(cfg, account, account === 'tiktok' ? cfg.tiktok.uploadUrl : account === 'instagram' ? 'https://www.instagram.com/' : account === 'youtube' ? 'https://studio.youtube.com/' : account === 'main' ? 'https://drive.google.com/' : account === 'vidogrid' ? 'https://vidogrid.ai/auth/login' : cfg.flowUrl);
     log(`Chrome for ${account} is open (port ${port}). Sign in to Google and open Flow once, then close the window or leave it open.`);
   },
 
@@ -321,11 +321,53 @@ const commands = {
     let session = null; // { account, browser, context }
     const tried = new Set(); // accounts that ran out of credits in this run
     let generatedThisRun = 0;
+    // Video source (user, 2026-12-09): "flow" (Google Flow accounts) or "vidogrid" (VidoGrid Muse AI,
+    // one account). Per ad: --engine vidogrid, or "engine" in the job state. With config
+    // vidogrid.fallback (default on), a Flow ad whose accounts are all out of credits goes to VidoGrid.
+    const engine = rest.includes('--engine') ? rest[rest.indexOf('--engine') + 1] : (st.engine || 'flow');
+    if (!['flow', 'vidogrid'].includes(engine)) die(`unknown engine "${engine}" (use flow or vidogrid)`);
+    if (rest.includes('--engine')) { st.engine = engine; saveJobState(job, st); }
+    const vgFallback = cfg.vidogrid?.fallback !== false;
+    // One clip on VidoGrid: Muse takes one image as the start frame (the previous clip's last frame,
+    // else the character photo) and the frames-style prompt (it names "the start frame", no image numbers).
+    const vgGenerate = async (n, i, prevFrame, shortPrompt, fallback = false) => {
+      const { makeClip, fetchNewest, VidogridQuotaError } = await import('./vidogrid.mjs');
+      const out = path.join(dir, 'cache', `${names.vid(n)}.mp4`);
+      const image = prevFrame || input('character');
+      const prompt = shortPrompt || buildPrompt(plan, i, { frames: true, pet: st.pet || null, full: cfg.promptStyle === 'full' });
+      const pending = st.clips[n]?.vidogridPending;
+      log(pending ? `clip ${n}: already generated on VidoGrid; fetching it (no new generation)` : `clip ${n}: VidoGrid (Muse AI) from ${prevFrame ? 'the last frame of clip ' + i : 'the character photo'}`);
+      try {
+        const r = pending ? await fetchNewest(cfg, { prompt: pending.prompt, outFile: out, log })
+          : await makeClip(cfg, { image, prompt, outFile: out, aspect: cfg.flowSettings.aspect, shot: path.join(dir, 'prompt-shots', `${names.vid(n)}-vidogrid.png`), log });
+        if (r.quota) log(`VidoGrid free quota before this clip: ${r.quota.left}/${r.quota.total}`);
+        const lastFrame = extractLastFrame(out, path.join(dir, 'frames', `${names.lf(n)}.png`));
+        const qa = extractQaFrames(out, path.join(dir, 'qa'), names.vid(n));
+        const speech = checkSpeech(out, plan.clips[i].dialogue);
+        const sc = startCut(out);
+        log(speechSummary(n, speech));
+        st.clips[n] = { done: true, engine: 'vidogrid', vidogridUuid: r.uuid, lastFrame, qa, speech, startCut: sc,
+          cutOut: speech.fixableByCut ? speech.cuts : undefined, account: 'vidogrid', at: new Date().toISOString() };
+        saveJobState(job, st);
+        log(`clip ${n} done on VidoGrid (${r.uuid}), saved to cache/${names.vid(n)}.mp4`);
+      } catch (e) {
+        // Generate was clicked: the video is on VidoGrid. Resume fetches it instead of generating again.
+        const keep = e.afterClick ? { vidogridPending: { prompt: prompt.slice(0, 200), at: new Date().toISOString() } } : {};
+        st.clips[n] = { ...(st.clips[n] || {}), ...keep, error: e.message, at: new Date().toISOString() };
+        saveJobState(job, st);
+        // As a fallback, keep the Flow wording so the website still offers its photo post instead.
+        if (e instanceof VidogridQuotaError && fallback) die(`no account has ${cfg.creditsPerClip} credits left, and ${e.message}. Clip ${n} is not done.`);
+        if (e instanceof VidogridQuotaError) die(`clip ${n}: ${e.message}. Clip ${n} is not done; run generate again after the reset, or with --engine flow.`);
+        die(`clip ${n} failed on VidoGrid: ${e.message}${e.afterClick ? ' (it was generated: Resume fetches it from VidoGrid History, no new generation)' : ''}`);
+      }
+    };
+    if (engine === 'vidogrid') log('video source: VidoGrid (Muse AI)');
 
     for (let i = 0; i < plan.clips.length; i++) {
       const n = i + 1;
       if (only && only !== n) continue;
       if (st.clips[n]?.done && !only) { log(`clip ${n} already done, skipping`); continue; }
+      if (st.clips[n]?.pendingFetch && engine === 'vidogrid' && !dryRun) die(`clip ${n} was already generated in Flow on ${st.clips[n].pendingFetch.account}; fetch it with --engine flow first`);
       // A clip generated earlier but never fetched (window closed, download failed): fetch it, never regenerate.
       if (st.clips[n]?.pendingFetch && !dryRun) {
         const pf = st.clips[n].pendingFetch;
@@ -381,6 +423,14 @@ const commands = {
         await sleep(wait * 1000);
       }
 
+      if (engine === 'vidogrid') {
+        if (dryRun) { log(`DRY RUN clip ${n}: would go to VidoGrid (Muse AI). Nothing generated.`); return; }
+        await session?.browser.close().catch(() => {}); session = null;
+        await vgGenerate(n, i, prevFrame, shortPrompt);
+        generatedThisRun++;
+        continue;
+      }
+
       for (;;) {
         // One account at a time, starting with the last used one (user, 2026-11-25).
         let acc = null;
@@ -396,6 +446,14 @@ const commands = {
           // Exit 75: the shared account is out of credits while other ads use it; the studio waits
           // for them to finish, then runs this again and the account switch can happen.
           if (process.env.PA_FLOW_PEERS === '1') { console.error(`WAIT-ACCOUNT: the shared account is out of credits; waiting for the other ads to finish before switching accounts`); process.exit(75); }
+          // Every Flow account is out of credits: this clip goes to VidoGrid (user, 2026-12-09). When
+          // VidoGrid's free quota is used up too, vgGenerate stops the run with its own message.
+          if (vgFallback && !dryRun) {
+            log(`no Flow account has ${cfg.creditsPerClip} credits left; clip ${n} goes to VidoGrid`);
+            await vgGenerate(n, i, prevFrame, shortPrompt, true);
+            generatedThisRun++;
+            break;
+          }
           die(`no account has ${cfg.creditsPerClip} credits left. Clip ${n} is not done. Add an account in config.json (then login), or reset credits, and run generate again; it continues from clip ${n}.`);
         }
 
@@ -553,8 +611,12 @@ const commands = {
     if (thumbProblems.length) die(thumbProblems.join('\n'));
     const only = rest.includes('--only') ? Number(rest[rest.indexOf('--only') + 1]) : null;
     const names = namesFor(plan, job, productKey);
-    const account = st.clips[1]?.account || cfg.accounts[0].id;
-    const project = loadProducts()[productKey]?.projects?.[account];
+    // Thumbnails are Flow images: a clip made on VidoGrid has no Flow project, so use the first Flow
+    // account of the ad, else any account that has this product's Flow project (2026-12-09).
+    const projects = loadProducts()[productKey]?.projects || {};
+    const flowAcc = Object.values(st.clips || {}).map((c) => c?.account).find((a) => cfg.accounts.some((x) => x.id === a));
+    const account = flowAcc || Object.keys(projects).find((a) => cfg.accounts.some((x) => x.id === a)) || cfg.accounts[0].id;
+    const project = projects[account];
     if (!project) die(`no Flow project for this product in ${account}`);
     const input = (n) => path.join(dir, 'input', fs.readdirSync(path.join(dir, 'input')).find((x) => x.startsWith(n + '.')));
     const refFile = (r) => {

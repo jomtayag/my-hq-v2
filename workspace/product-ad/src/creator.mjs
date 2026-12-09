@@ -280,6 +280,33 @@ if (isMain) {
       const ent = { assets: ch.assets || {} };
       const photoName = assetName(ent, 'char', photo).replace(/^char-/, `${charId}-photo`);
       ch.assets = ent.assets; saveCharacter(charId, ch);
+      // Video source (user, 2026-12-09): "flow" or "vidogrid" (VidoGrid Muse AI, one account), per
+      // video via --engine or "engine" in the job state; VidoGrid is also the fallback when every Flow
+      // account is out of credits (config vidogrid.fallback, default on). Muse takes one image as the
+      // start frame: the previous clip's last frame, else the picked start image, else her photo.
+      const engine = opt('--engine') || st.engine || 'flow';
+      if (!['flow', 'vidogrid'].includes(engine)) die(`unknown engine "${engine}" (use flow or vidogrid)`);
+      if (opt('--engine')) { st.engine = engine; saveJobState(job, st); }
+      const vgGenerate = async (n, i, image, fallback) => {
+        const { makeClip, fetchNewest, VidogridQuotaError } = await import('./vidogrid.mjs');
+        const out = path.join(dir, 'cache', `${base}-c${n}.mp4`);
+        const prompt = buildCreatorPrompt(plan, i, { startImage: true, pet: petFile ? st.pet : null });
+        const pending = st.clips[n]?.vidogridPending;
+        log(pending ? `clip ${n}: already generated on VidoGrid; fetching it (no new generation)` : `clip ${n}: VidoGrid (Muse AI)`);
+        try {
+          const r = pending ? await fetchNewest(cfg, { prompt: pending.prompt, outFile: out, log })
+            : await makeClip(cfg, { image, prompt, outFile: out, aspect: cfg.flowSettings.aspect, shot: path.join(dir, 'prompt-shots', `${base}-c${n}-vidogrid.png`), log });
+          if (r.quota) log(`VidoGrid free quota before this clip: ${r.quota.left}/${r.quota.total}`);
+          finish(n, out, { tile: r.uuid, engine: 'vidogrid', vidogridUuid: r.uuid, account: 'vidogrid' });
+        } catch (e) {
+          const keep = e.afterClick ? { vidogridPending: { prompt: prompt.slice(0, 200), at: new Date().toISOString() } } : {};
+          st.clips[n] = { ...(st.clips[n] || {}), ...keep, error: e.message };
+          saveJobState(job, st);
+          if (e instanceof VidogridQuotaError && fallback) die(`no account has ${cfg.creditsPerClip} credits left, and ${e.message}. Clip ${n} is not done.`);
+          if (e instanceof VidogridQuotaError) die(`clip ${n}: ${e.message}. Clip ${n} is not done.`);
+          die(`clip ${n} failed on VidoGrid: ${e.message}`);
+        }
+      };
 
       for (let i = 0; i < plan.clips.length; i++) {
         const n = i + 1;
@@ -309,6 +336,8 @@ if (isMain) {
         const startFile = i === 0 && fs.readdirSync(path.join(dir, 'input')).find((f) => f.startsWith('start.'));
         const ingredients = [...(prev ? [named(prev, `${base}-c${i}-lf`)] : []), ...(startFile ? [named(path.join(dir, 'input', startFile), `${base}-start`)] : []), named(photo, photoName), ...(petFile ? [named(path.join(dir, 'input', petFile), `pet-${st.pet.id}`)] : [])];
         if (made > 0) { const w = cfg.delayChoicesSeconds[Math.floor(Math.random() * cfg.delayChoicesSeconds.length)]; log(`waiting ${w}s before the next generation`); await sleep(w * 1000); }
+        const vgImage = prev || (startFile ? path.join(dir, 'input', startFile) : photo);
+        if (engine === 'vidogrid') { await session?.browser.close().catch(() => {}); session = null; await vgGenerate(n, i, vgImage, false); made++; continue; }
 
         for (;;) {
           // One account at a time, starting with the last used one (user, 2026-11-25): keep the open
@@ -321,6 +350,7 @@ if (isMain) {
             if (got) ({ acc, session } = got);
           }
           if (!acc && process.env.PA_FLOW_PEERS === '1') { saveJobState(job, st); console.error('WAIT-ACCOUNT: the shared account is out of credits; waiting for the other ads to finish'); process.exit(75); }
+          if (!acc && cfg.vidogrid?.fallback !== false) { log(`no Flow account has ${cfg.creditsPerClip} credits left; clip ${n} goes to VidoGrid`); await vgGenerate(n, i, vgImage, true); made++; break; }
           if (!acc) { saveJobState(job, st); die(`no account has ${cfg.creditsPerClip} credits left. Clip ${n} is not done.`); }
           log(`clip ${n}: using ${acc.id} (${ledger[acc.id].remaining} credits left by ledger)`);
           const out = path.join(dir, 'cache', `${base}-c${n}.mp4`);

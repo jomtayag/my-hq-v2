@@ -1031,6 +1031,18 @@ function liveLine(d) {
 }
 setInterval(() => { const el = document.querySelector('#live'); if (el && detail?.status === 'running') el.innerHTML = liveLine(detail); }, 1000);
 const STATUS_ICON = { running: '<div class="spin"></div>', queued: icon('hand'), waiting: icon('hand'), error: icon('alert'), done: icon('check'), manual: icon('check') };
+// Video source per ad (user, 2026-12-09): Google Flow (default) or VidoGrid (Muse AI, one account,
+// free daily quota). Flow ads still go to VidoGrid when every Flow account is out of credits.
+function engineSwitch(d) {
+  return `<label class="switch" style="margin-top:10px"><input type="checkbox" data-engine="${d.job}" ${d.engine === 'vidogrid' ? 'checked' : ''} ${d.running ? 'disabled' : ''}>Make the video on VidoGrid <span class="muted">(Muse AI, free daily quota, 10 s clips) instead of Google Flow</span></label>`;
+}
+document.addEventListener('change', async (e) => {
+  const b = e.target.closest?.('[data-engine]');
+  if (!b) return;
+  try { const r = await api(`/api/jobs/${b.dataset.engine}/engine`, { engine: b.checked ? 'vidogrid' : 'flow' }); toast(r.engine === 'vidogrid' ? 'This video will be made on VidoGrid' : 'This video will be made in Google Flow'); }
+  catch (err) { b.checked = !b.checked; toast(err.message); }
+});
+
 function renderDetail() {
   const d = detail; if (!d) return;
   const keep = document.activeElement?.id === 'redo-note' ? document.activeElement.value : null;
@@ -1039,6 +1051,7 @@ function renderDetail() {
   if (st === 'waiting' && d.stage === 'review-plan') {
     action = `<div class="plan"><h2>Approve the plan</h2>
       ${d.plan?.clips ? d.plan.clips.map((c, i) => `<div class="pc"><b>Clip ${i + 1} · ${esc(c.beat)}</b>${c.dialogue ? `<div class="quote" style="margin-top:4px">“${esc(c.dialogue)}”</div>` : ''}<div class="muted" style="margin-top:4px">${esc(c.action)}</div>${Array.isArray(c.shots) ? `<ol style="margin:6px 0 0 18px;padding:0">${c.shots.map((x) => `<li class="muted" style="margin:2px 0"><b>${esc(x.time)}</b> · ${esc(x.focus)} · ${esc(x.camera)}: ${esc(x.action)}</li>`).join('')}</ol>` : ''}</div>`).join('') : ''}
+      ${engineSwitch(d)}
       <div class="row" style="margin-top:12px"><button class="btn ok" data-act="approve">${icon('check')}Approve plan${d.plan?.clips ? ` (${d.plan.clips.length} clip${d.plan.clips.length > 1 ? 's' : ''})` : ''}</button></div>
       <div class="redo"><textarea id="redo-note" placeholder="Change something in the plan"></textarea><div><button class="btn ghost small" data-act="redo">Rewrite plan</button></div></div></div>`;
   }
@@ -2036,6 +2049,7 @@ function renderVideo() {
       ${d.plan.clips.map((c, i) => `<div class="pc"><b>Clip ${i + 1} · ${esc(c.beat)}</b><div class="quote" style="margin-top:4px">“${esc(c.dialogue)}”</div><div class="muted" style="margin-top:4px">${esc(c.action)}</div></div>`).join('')}
       <div class="muted" style="margin:6px 0">Setting: ${esc(d.plan.setting || '')}</div>
       <label class="switch" style="margin-top:10px"><input type="checkbox" data-thumbintro ${d.thumbIntro ? 'checked' : ''} ${d.running ? 'disabled' : ''}>Thumbnail at the start <span class="muted">(still cover with the hook text before the video)</span></label>
+      ${engineSwitch(d)}
       <div class="row" style="margin-top:12px"><button class="btn ok" data-vact="approve">${icon('check')}Approve plan (${d.plan.clips.length * 15} credits)</button></div>
       <div class="redo"><textarea id="v-redo-note" placeholder="Change something in the plan"></textarea><div><button class="btn ghost small" data-vact="redo">Rewrite plan</button></div></div></div>`;
   }

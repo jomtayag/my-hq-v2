@@ -123,6 +123,7 @@ const autoFields = (body) => ({ ...(body.auto ? { approval: false, autoPlan: tru
   // /batch (user, 2026-12-02): ad 1 researches and plans; the others copy its plan, another colour.
   ...(body.variant ? { nameColour: String(body.variant).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) } : {}),
   ...(body.noLink ? { noLink: true } : {}),
+  ...(body.engine === 'vidogrid' ? { engine: 'vidogrid' } : {}), // video source per ad (2026-12-09)
   ...(body.batch?.id ? { batch: { id: String(body.batch.id).slice(0, 40), order: Number(body.batch.order) || 1, leader: String(body.batch.leader || '').replace(/[^a-z0-9-]/g, '').slice(0, 80) } } : {}) });
 
 // ---------- characters (creator-video agent) ----------
@@ -2036,6 +2037,18 @@ const server = http.createServer(async (req, res) => {
     // Change one clip's dialogue (user, 2026-11-26), only while that clip is not approved yet.
     m = /^\/api\/jobs\/([a-z0-9-]+)\/place\.jpg$/.exec(p);
     if (req.method === 'GET' && m) { const f = placeFrame(m[1]); return f ? serveFile(req, res, f) : send(res, 404, { error: 'no place image' }); }
+    m = /^\/api\/jobs\/([a-z0-9-]+)\/engine$/.exec(p);
+    if (req.method === 'POST' && m) {
+      // Video source of this ad (2026-12-09): "flow" or "vidogrid". Clips already made stay as they are.
+      const job = m[1], file = jobPath(job, 'state.json');
+      if (!fs.existsSync(file)) return send(res, 404, { error: 'not found' });
+      if (isRunning(job)) return send(res, 409, { error: 'this ad is running; change the video source when it stops' });
+      const engine = (await readBody(req)).engine === 'vidogrid' ? 'vidogrid' : 'flow';
+      const st = readJson(file, {});
+      st.engine = engine; fs.writeFileSync(file, JSON.stringify(st, null, 2));
+      saveWeb(job, { engine });
+      return send(res, 200, { engine });
+    }
     m = /^\/api\/jobs\/([a-z0-9-]+)\/thumb-intro$/.exec(p);
     if (req.method === 'POST' && m) {
       // Thumbnail at the start of a character video, on or off; a finished video is re-edited (no credits).

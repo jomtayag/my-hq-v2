@@ -831,7 +831,9 @@ async function flowGenerate(job, script, n) {
     const peers = inFlow.size > 0;
     inFlow.add(job);
     let r;
-    try { r = await run(job, 'node', [script, 'generate', job, '--only', String(n)], { label: `${script === 'src/cli.mjs' ? 'cli' : 'creator'} generate ${job} --only ${n}${peers ? ' (next to other ads)' : ''}`, ...(peers ? { env: { PA_FLOW_PEERS: '1' } } : {}) }); }
+    // Video source picked for this ad (user, 2026-12-09): VidoGrid instead of Flow.
+    const eng = webState(job)?.engine === 'vidogrid' ? ['--engine', 'vidogrid'] : [];
+    try { r = await run(job, 'node', [script, 'generate', job, '--only', String(n), ...eng], { label: `${script === 'src/cli.mjs' ? 'cli' : 'creator'} generate ${job} --only ${n}${peers ? ' (next to other ads)' : ''}`, ...(peers ? { env: { PA_FLOW_PEERS: '1' } } : {}) }); }
     finally { inFlow.delete(job); }
     // Made in Flow but not fetched (mizuhara-v15, 2026-12-01: the wait timed out while the video
     // was ready): fetch it right away, once. The script only downloads it: no new generation, no credits.

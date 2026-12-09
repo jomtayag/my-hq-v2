@@ -46,6 +46,11 @@
     "duration": "10s",
     "count": "x1"
   },
+  "vidogrid": {
+    "profile": "Profile 11",
+    "fallback": true,
+    "allowCredits": false
+  },
   "delayChoicesSeconds": [
     10,
     30,

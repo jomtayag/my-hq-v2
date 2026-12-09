@@ -19,6 +19,8 @@ export function profileFor(cfg, accountId) {
   // Instagram and YouTube posting (user, 2026-12-03): the same posting profile unless set apart.
   if (accountId === 'instagram') return cfg.instagram?.profile || cfg.tiktok?.profile || 'Profile 10';
   if (accountId === 'youtube') return cfg.youtube?.profile || cfg.tiktok?.profile || 'Profile 10';
+  // 'vidogrid' = the one VidoGrid studio account (user, 2026-12-09: its own profile, never rotated).
+  if (accountId === 'vidogrid') return cfg.vidogrid?.profile || 'Profile 11';
   const i = cfg.accounts.findIndex((a) => a.id === accountId);
   if (i < 0) throw new Error(`unknown account ${accountId}`);
   return cfg.accounts[i].profile || (i === 0 ? 'Default' : `Profile ${i + 1}`);
