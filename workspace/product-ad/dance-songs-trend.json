@@ -1,0 +1,1199 @@
+{
+  "note": "Dance posts (user, 2026-12-05): OPM, OPM remakes/remixes and trending TikTok dance songs. Each title and artist is exactly as TikTok's upload sound search shows it (checked 2026-12-05). Only for personal dance posts: a post with a product uses TikTok's royalty-free library (dance-sounds.json). moves = the choreography the video is planned with, matched to the song. Moves rewritten per song 2026-12-05 (each song's own signature moves, no generic spins).",
+  "songs": [
+    {
+      "title": "Pantropiko",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "pantropiko",
+      "tempo": "bright tropical pop, medium-fast",
+      "moves": "the Pantropiko hook: both arms rolling like a wave from one side to the other, hips swaying with each roll, a small step forward and back, then hands framing her face and a playful head tilt"
+    },
+    {
+      "title": "Salamin, Salamin",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "salaminsalamin",
+      "tempo": "playful pop, medium-fast",
+      "moves": "the Salamin hook: one palm held up like a little mirror she looks into, the other hand brushing her hair, then shoulder shimmies left and right and a cute point at the camera"
+    },
+    {
+      "title": "Karera",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "karera",
+      "tempo": "driving pop, fast",
+      "moves": "the Karera hook: fast running arms in place like a sprinter, a quick look over the shoulder, sharp arm punches forward on the beat, then a confident hands-on-hips pose"
+    },
+    {
+      "title": "Cherry On Top",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "cherryontop",
+      "tempo": "bouncy pop, medium-fast",
+      "moves": "the Cherry On Top hook: a finger tapping the top of her head like a cherry on top, small bouncing steps, a hand-heart, and cute side-to-side hip sways"
+    },
+    {
+      "title": "Cherry On Top - BiniMo Remix",
+      "artist": "BINI & AGNEZ MO",
+      "kind": "remix",
+      "tag": "cherryontop",
+      "tempo": "club remix, fast",
+      "moves": "the BiniMo remix of Cherry On Top: the head-tap cherry move at double speed, bouncy remix steps, sharp shoulder pops and a playful pointing combo on the drops"
+    },
+    {
+      "title": "Na Na Na",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "bini",
+      "tempo": "upbeat pop, medium-fast",
+      "moves": "the Na Na Na hook: swinging both arms down and up on every \"na\", a light bounce in the knees, a side-to-side step and a big smile"
+    },
+    {
+      "title": "Sumayaw Sumunod",
+      "artist": "The Boyfriends",
+      "kind": "opm",
+      "tag": "sumayawsumunod",
+      "tempo": "retro OPM disco, medium",
+      "moves": "the Sumayaw Sumunod groove: easy disco steps side to side, rolling arms in front of the chest, finger points up to the sky on the beat, retro 80s feel"
+    },
+    {
+      "title": "SUMAYAW SUMUNOD",
+      "artist": "HORI7ON",
+      "kind": "remix",
+      "tag": "sumayawsumunod",
+      "tempo": "modern remake of the OPM disco classic, medium-fast",
+      "moves": "the HORI7ON Sumayaw Sumunod choreo: sharp P-pop arm lines, the retro disco point up and down, synchronized-looking step-touch and quick arm rolls"
+    },
+    {
+      "title": "Rock Baby Rock",
+      "artist": "VST & Company",
+      "kind": "opm",
+      "tag": "rockbabyrock",
+      "tempo": "70s OPM disco, medium",
+      "moves": "the Rock Baby Rock steps: old-school 70s disco rock, side-to-side shoulder rocking, rolling arms, a heel-toe step and finger snaps"
+    },
+    {
+      "title": "The Spageti Song (feat. Joey De Leon)",
+      "artist": "Sexbomb Girls",
+      "kind": "opm",
+      "tag": "spagetipababa",
+      "tempo": "fun OPM novelty pop, medium-fast",
+      "moves": "the Spaghetti dance: hands sliding up and down like pulling long noodles, a stirring motion, then going \"pababa, pataas\" with the arms (no deep squat), playful and cheesy"
+    },
+    {
+      "title": "Bebot",
+      "artist": "The Black Eyed Peas",
+      "kind": "remix",
+      "tag": "bebot",
+      "tempo": "Filipino-flavoured hip-hop, medium-fast",
+      "moves": "the Bebot steps: bouncy hip-hop groove, shoulder bounce, arm swings side to side, a pointing hand on \"bebot\", a cool lean back"
+    },
+    {
+      "title": "Budots Dance",
+      "artist": "Vicente Mejillano Jr",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "Davao budots dance beat, fast",
+      "moves": "budots: loose wobbly knees, swaying the body side to side like a noodle, arms flopping in front with relaxed wrists, a cheeky grin"
+    },
+    {
+      "title": "Mag Budots Tayo - Remix",
+      "artist": "DJ Kane",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots remix, fast",
+      "moves": "budots remix: loose rubbery side-to-side sway, flopping arms, quick budots shuffles, playful freeze on the drop"
+    },
+    {
+      "title": "Otso Otso",
+      "artist": "Bayani Agbayani",
+      "kind": "opm",
+      "tag": "otsootso",
+      "tempo": "OPM novelty dance, medium-fast",
+      "moves": "the Otso Otso dance: arms drawing a big figure eight in the air, hips swaying in the same figure eight, a light step side to side"
+    },
+    {
+      "title": "GENTO",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "gento",
+      "tempo": "hard-hitting P-pop, medium-fast",
+      "moves": "the GENTO choreo: the \"shovel / digging gold\" arm motion, sharp hand points, a strong stance, powerful head nods on the beat"
+    },
+    {
+      "title": "Bazinga",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "bazinga",
+      "tempo": "bold P-pop hip-hop, medium-fast",
+      "moves": "the Bazinga choreo: sharp arm pops, a quick shoulder shrug \"bazinga\", fast hand flicks and a cocky smirk pose"
+    },
+    {
+      "title": "Tala",
+      "artist": "Sarah Geronimo",
+      "kind": "opm",
+      "tag": "taladancechallenge",
+      "tempo": "energetic OPM dance-pop, fast",
+      "moves": "the Tala dance: arms opening wide like a shining star, quick footwork in place, hand rolls, then arms pointing up to the sky"
+    },
+    {
+      "title": "Kilometro",
+      "artist": "Sarah Geronimo",
+      "kind": "opm",
+      "tag": "kilometro",
+      "tempo": "funky OPM pop, medium-fast",
+      "moves": "the Kilometro choreo: arms reaching far forward like reaching far away, sharp step-touches, hip sways and a confident Sarah G attitude"
+    },
+    {
+      "title": "Humanap Ka Ng Panget!",
+      "artist": "Andrew E.",
+      "kind": "opm",
+      "tag": "humanapkangpanget",
+      "tempo": "90s OPM hip-hop, medium",
+      "moves": "the Humanap Ka Ng Panget groove: old-school hip-hop bounce, pointing gestures, a playful shrug and a funny face, light side steps"
+    },
+    {
+      "title": "APT.",
+      "artist": "ROSÉ & Bruno Mars",
+      "kind": "trend",
+      "tag": "apt",
+      "tempo": "fast chant pop-rock",
+      "moves": "the APT. dance: the clapping game hands, then tapping fists on the beat \"apateu apateu\", playful bounces, cute side-to-side moves"
+    },
+    {
+      "title": "Dynamite",
+      "artist": "BTS",
+      "kind": "trend",
+      "tag": "dynamite",
+      "tempo": "disco-pop, medium",
+      "moves": "the Dynamite choreo: disco arm points, a shoulder shimmy, the finger-snap step-touch and a bright smile, retro groove"
+    },
+    {
+      "title": "Cupid (Twin Version)",
+      "artist": "FIFTY FIFTY",
+      "kind": "trend",
+      "tag": "cupid",
+      "tempo": "sweet pop, medium",
+      "moves": "the Cupid hook: hands making a heart, swaying arms like Cupid's wings, light bounce, soft cute step-touches"
+    },
+    {
+      "title": "Magnetic",
+      "artist": "ILLIT",
+      "kind": "trend",
+      "tag": "magnetic",
+      "tempo": "bouncy K-pop, medium-fast",
+      "moves": "the Magnetic hook: palms pulling toward the chest as if magnets, a quick bounce on \"super\", hands on cheeks, playful side steps"
+    },
+    {
+      "title": "Super Shy",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "supershy",
+      "tempo": "light jersey-club pop, fast",
+      "moves": "the Super Shy hook: light jogging feet in place, small arm swings at the sides, shy hands near the face, quick bouncy steps"
+    },
+    {
+      "title": "Espresso",
+      "artist": "Sabrina Carpenter",
+      "kind": "trend",
+      "tag": "espresso",
+      "tempo": "groovy pop, medium",
+      "moves": "the Espresso dance: hand on hip, a sassy point on \"espresso\", a slow shoulder roll, a hair touch and a confident little walk"
+    },
+    {
+      "title": "Seven (feat. Latto) - Clean Ver.",
+      "artist": "Jung Kook & Latto",
+      "kind": "trend",
+      "tag": "seven",
+      "tempo": "UK-garage pop, medium-fast",
+      "moves": "the Seven choreo: smooth groove, counting fingers on the days of the week, a body wave, a chill shoulder bounce"
+    },
+    {
+      "title": "Golden",
+      "artist": "HUNTR/X & EJAE & AUDREY NUNA & REI AMI & KPop Demon Hunters Cast",
+      "kind": "trend",
+      "tag": "golden",
+      "tempo": "powerful K-pop anthem, medium-fast",
+      "moves": "the Golden hook: arms rising high in power, a strong reach up on \"golden\", sharp hand flicks, confident stomp stance"
+    },
+    {
+      "title": "like JENNIE",
+      "artist": "JENNIE",
+      "kind": "trend",
+      "tag": "likejennie",
+      "tempo": "hard hip-hop pop, fast",
+      "moves": "the like JENNIE hook: hands presenting herself on \"like Jennie\", sharp hair brush with the hand, a cool walk forward, finger flicks"
+    },
+    {
+      "title": "Dance The Night",
+      "artist": "Dua Lipa",
+      "kind": "trend",
+      "tag": "dancethenight",
+      "tempo": "disco pop, medium",
+      "moves": "the Dance The Night groove: disco arm sweeps, shoulder shimmies, a slow hip sway and hands circling above the head"
+    },
+    {
+      "title": "Blink Twice",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "bini",
+      "tempo": "bright pop, medium-fast",
+      "moves": "the Blink Twice hook: a double wink on \"blink twice\", quick hand flicks near the eyes, light bounce and a sassy point"
+    },
+    {
+      "title": "Born To Win",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "bini",
+      "tempo": "powerful pop, medium-fast",
+      "moves": "the Born To Win choreo: strong arm punches upward, power stance, chest pop and a victorious fist pump"
+    },
+    {
+      "title": "Da Coconut Nut",
+      "artist": "BINI",
+      "kind": "remix",
+      "tag": "dacoconutnut",
+      "tempo": "playful pop remake, medium",
+      "moves": "the Da Coconut Nut dance: hands making a coconut shape, playful hand claps, bouncing side to side with a funny face"
+    },
+    {
+      "title": "Out Of My Head",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "bini",
+      "tempo": "upbeat pop, medium",
+      "moves": "the Out Of My Head choreo: hands touching the temples, head sway side to side, a smooth arm wave and a dreamy pose"
+    },
+    {
+      "title": "Shagidi",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "shagidi",
+      "tempo": "fun pop, medium-fast",
+      "moves": "the Shagidi dance: wavy arms, side steps with a bounce, playful finger wags and a happy groove"
+    },
+    {
+      "title": "Lagi",
+      "artist": "BINI",
+      "kind": "opm",
+      "tag": "lagi",
+      "tempo": "light pop, medium",
+      "moves": "Lagi is a soft ballad: gentle swaying, flowing arm lines, a hand on the heart, slow graceful steps"
+    },
+    {
+      "title": "WYAT (Where You At)",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "sb19",
+      "tempo": "hip-hop pop, medium-fast",
+      "moves": "the WYAT choreo: searching hand over the eyes \"where you at\", pointing around, sharp groove and a cool pose"
+    },
+    {
+      "title": "What?",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "sb19",
+      "tempo": "hard-hitting P-pop, fast",
+      "moves": "the What? choreo: hands opening in a questioning shrug \"what?\", sharp arm pops and powerful stomps"
+    },
+    {
+      "title": "DAM",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "sb19",
+      "tempo": "dramatic P-pop, medium",
+      "moves": "the DAM choreo: strong arm blocks like a dam wall, sharp head turns, powerful stance changes"
+    },
+    {
+      "title": "DUNGKA!",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "dungka",
+      "tempo": "festive P-pop, fast",
+      "moves": "the DUNGKA! choreo: hard-hitting arm swings, sharp knee pops and a chant-like stomp rhythm"
+    },
+    {
+      "title": "Go Up",
+      "artist": "SB19",
+      "kind": "opm",
+      "tag": "sb19",
+      "tempo": "energetic P-pop, medium-fast",
+      "moves": "the Go Up choreo: arms pointing upward step by step, sharp hits, the famous \"go up\" hand rising motion"
+    },
+    {
+      "title": "kbye",
+      "artist": "Alamat",
+      "kind": "opm",
+      "tag": "alamat",
+      "tempo": "catchy P-pop, medium-fast",
+      "moves": "the kbye hook: a casual wave goodbye, a shoulder brush-off, a sassy turn of the head and a light bounce"
+    },
+    {
+      "title": "Maharani",
+      "artist": "Alamat",
+      "kind": "opm",
+      "tag": "alamat",
+      "tempo": "P-pop with Filipino flavour, medium",
+      "moves": "the Maharani choreo: royal hand gestures like a queen, graceful wrist turns, proud posture and slow powerful steps"
+    },
+    {
+      "title": "Ikot-Ikot",
+      "artist": "Sarah Geronimo",
+      "kind": "opm",
+      "tag": "ikotikot",
+      "tempo": "funky OPM pop, medium",
+      "moves": "the Ikot-Ikot dance: a finger drawing small circles beside the head, hip circles, bouncy steps and a cheeky smile"
+    },
+    {
+      "title": "Bakit Papa?",
+      "artist": "Sexbomb Girls",
+      "kind": "opm",
+      "tag": "sexbomb",
+      "tempo": "OPM novelty pop, medium-fast",
+      "moves": "the Bakit Papa? dance: hands on hips, a pleading shrug \"bakit papa?\", sassy finger wag, light side steps"
+    },
+    {
+      "title": "Halukay Ube",
+      "artist": "Sexbomb Girls",
+      "kind": "opm",
+      "tag": "halukayube",
+      "tempo": "OPM novelty pop, fast",
+      "moves": "the Halukay Ube dance: stirring motion with both hands like mixing ube, hip sway with the stirring, a playful smile"
+    },
+    {
+      "title": "Di Ko Na Mapipigilan",
+      "artist": "Sexbomb Girls",
+      "kind": "opm",
+      "tag": "sexbomb",
+      "tempo": "OPM dance-pop, medium-fast",
+      "moves": "the Di Ko Na Mapipigilan dance: arms crossing and uncrossing, hips swaying, the classic Sexbomb side step and arm roll"
+    },
+    {
+      "title": "Awitin Mo, Isasayaw KO",
+      "artist": "VST & Company",
+      "kind": "opm",
+      "tag": "vst",
+      "tempo": "70s OPM disco, medium",
+      "moves": "the Awitin Mo, Isasayaw Ko disco: a finger pointing up then down, shoulder rocking, rolling arms and side steps"
+    },
+    {
+      "title": "Dayang Dayang",
+      "artist": "Dos Fuertes",
+      "kind": "opm",
+      "tag": "dayangdayang",
+      "tempo": "Filipino folk-dance beat remix, medium-fast",
+      "moves": "the Dayang Dayang dance: Middle-East-style hand waves and wrist rolls, hip sway side to side, slow graceful steps"
+    },
+    {
+      "title": "Sayaw Mga Choy (Math Dance Challenge)",
+      "artist": "DjDanz Remix",
+      "kind": "remix",
+      "tag": "sayawmgachoy",
+      "tempo": "budots dance remix, fast",
+      "moves": "the Math Dance: arms making a plus sign, a minus sign, a times sign and a divide sign in time with the beat, playful bounce"
+    },
+    {
+      "title": "Gibidyo Nimo Ko (feat. Madam Kolera)",
+      "artist": "Budots Dance",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots dance beat, fast",
+      "moves": "budots: rubbery knees, flopping arms, relaxed sway, then a playful freeze pose on the punchline"
+    },
+    {
+      "title": "Tiktok Tok Tok",
+      "artist": "Budots Dance",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots dance beat, fast",
+      "moves": "the Tiktok Tok Tok budots: knocking motions on the beat \"tok tok\", rubbery leg sway, floppy arms"
+    },
+    {
+      "title": "Hataw",
+      "artist": "Budots Dance",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots dance beat, fast",
+      "moves": "the Hataw budots: energetic but loose arm swings, side-to-side wobble, quick budots shuffle"
+    },
+    {
+      "title": "Aray Ko - Budots",
+      "artist": "DJ KRZ",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots remix, fast",
+      "moves": "the Aray Ko budots: a pretend \"ouch\" hand on the side, a funny wince, loose budots sway and arm flops"
+    },
+    {
+      "title": "ZUMBUDOTS",
+      "artist": "Rk Kent Music",
+      "kind": "remix",
+      "tag": "zumbudots",
+      "tempo": "zumba-budots mix, fast",
+      "moves": "zumba-budots mix: zumba side steps with arm pumps, then a loose budots wobble on the drop"
+    },
+    {
+      "title": "SAYAW NA BOK",
+      "artist": "Rk Kent Music",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots dance beat, fast",
+      "moves": "the Sayaw Na Bok budots: loose wobbly steps, bouncing shoulders, floppy wrists and a cheeky grin"
+    },
+    {
+      "title": "Twist Boom",
+      "artist": "Budots Dance",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots dance beat, fast",
+      "moves": "the Twist Boom budots: a twist of the hips on \"twist\", a pump of the arms on \"boom\", loose sway in between"
+    },
+    {
+      "title": "Lets Do The Zumba",
+      "artist": "Budots Dance",
+      "kind": "remix",
+      "tag": "zumba",
+      "tempo": "zumba dance beat, fast",
+      "moves": "the Let's Do The Zumba steps: zumba grapevine side to side, fist pumps, hip shakes and claps"
+    },
+    {
+      "title": "Hawak Mo Ang Galaw Ko - Budots Max",
+      "artist": "Fret 14 Beats",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots remix, fast",
+      "moves": "the Hawak Mo Ang Galaw Ko budots: loose sway, pointing at the camera on \"hawak mo\", floppy arms and knees"
+    },
+    {
+      "title": "Esmiringhoy V2 - Budots",
+      "artist": "DJ KRZ",
+      "kind": "remix",
+      "tag": "budots",
+      "tempo": "budots remix, fast",
+      "moves": "the Esmiringhoy budots: wiggling shoulders, loose knees, waving arms and a goofy happy face"
+    },
+    {
+      "title": "Raining In Manila",
+      "artist": "Lola Amour",
+      "kind": "opm",
+      "tag": "raininginmanila",
+      "tempo": "groovy OPM pop, medium",
+      "moves": "Raining In Manila: gentle swaying, hands catching pretend raindrops, a soft step side to side, dreamy smile"
+    },
+    {
+      "title": "Tequila Rose",
+      "artist": "HELLMERRY & Al James",
+      "kind": "opm",
+      "tag": "hellmerry",
+      "tempo": "Filipino hip-hop, medium",
+      "moves": "the Tequila Rose groove: smooth Latin hip sway, hand rolling over the head, a slow shoulder roll"
+    },
+    {
+      "title": "Macarena",
+      "artist": "Los Del Rio",
+      "kind": "trend",
+      "tag": "macarena",
+      "tempo": "latin party classic, medium-fast",
+      "moves": "the Macarena: arms out palms down, palms up, hands to opposite shoulders, behind the head, to the hips, then a hip sway and a jump-quarter turn"
+    },
+    {
+      "title": "Dubidubidu",
+      "artist": "Christell",
+      "kind": "trend",
+      "tag": "dubidubidu",
+      "tempo": "viral chipi-chipi chant, fast",
+      "moves": "the Dubidubidu dance: the cat-like hand paws, bouncing head side to side on \"dubidubidu\", light jumping steps"
+    },
+    {
+      "title": "Soda Pop",
+      "artist": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & samUIL Lee & KPop Demon Hunters Cast",
+      "kind": "trend",
+      "tag": "sodapop",
+      "tempo": "bubbly K-pop, medium-fast",
+      "moves": "the Soda Pop choreo: a hand popping open like a soda can, fizzing shimmies, sharp boy-group hits"
+    },
+    {
+      "title": "Your Idol",
+      "artist": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & samUIL Lee & KPop Demon Hunters Cast",
+      "kind": "trend",
+      "tag": "youridol",
+      "tempo": "dark K-pop, medium",
+      "moves": "the Your Idol choreo: dark sharp hits, slow arm lines, a hand slowly reaching to the camera"
+    },
+    {
+      "title": "How It’s Done",
+      "artist": "HUNTR/X & EJAE & AUDREY NUNA & REI AMI & KPop Demon Hunters Cast",
+      "kind": "trend",
+      "tag": "kpopdemonhunters",
+      "tempo": "powerful K-pop, fast",
+      "moves": "the How It's Done choreo: sharp power moves, strong punches, a confident chin-up pose"
+    },
+    {
+      "title": "JUMP",
+      "artist": "BLACKPINK",
+      "kind": "trend",
+      "tag": "blackpink",
+      "tempo": "EDM K-pop, fast",
+      "moves": "the JUMP choreo: arms swinging up on \"jump\", hard-hitting hits on the drop, bouncing in place"
+    },
+    {
+      "title": "Pink Venom",
+      "artist": "BLACKPINK",
+      "kind": "trend",
+      "tag": "pinkvenom",
+      "tempo": "fierce K-pop, medium",
+      "moves": "the Pink Venom choreo: sharp finger guns, a slow hip sway, the \"kick in the door\" hand swipe, fierce face"
+    },
+    {
+      "title": "Shut Down",
+      "artist": "BLACKPINK",
+      "kind": "trend",
+      "tag": "blackpink",
+      "tempo": "hip-hop K-pop, medium",
+      "moves": "the Shut Down choreo: hands sliding like closing a door, a cool shoulder brush, sharp arm cuts"
+    },
+    {
+      "title": "How You Like That",
+      "artist": "BLACKPINK",
+      "kind": "trend",
+      "tag": "blackpink",
+      "tempo": "hard K-pop, medium-fast",
+      "moves": "the How You Like That choreo: arms rising to the sky, the sharp \"how you like that\" point, a strong stance"
+    },
+    {
+      "title": "DDU-DU DDU-DU",
+      "artist": "BLACKPINK",
+      "kind": "trend",
+      "tag": "blackpink",
+      "tempo": "hard K-pop, medium-fast",
+      "moves": "the DDU-DU DDU-DU finger gun: both hands making guns shooting forward on \"ddu-du ddu-du\", a strong walk forward"
+    },
+    {
+      "title": "MONEY",
+      "artist": "LISA",
+      "kind": "trend",
+      "tag": "lisa",
+      "tempo": "hip-hop, medium",
+      "moves": "the MONEY choreo: hands throwing money like counting bills, a slow body wave, confident swagger walk"
+    },
+    {
+      "title": "Rockstar",
+      "artist": "LISA",
+      "kind": "trend",
+      "tag": "lisa",
+      "tempo": "hip-hop pop, medium",
+      "moves": "the Rockstar choreo: an air-guitar strum, sharp hand flicks, head nods and a rockstar pose"
+    },
+    {
+      "title": "Mantra",
+      "artist": "JENNIE",
+      "kind": "trend",
+      "tag": "jennie",
+      "tempo": "pop, medium-fast",
+      "moves": "the Mantra choreo: hands pressed together then opening, a hip sway, a flirty finger point and confident walk"
+    },
+    {
+      "title": "SOLO",
+      "artist": "JENNIE",
+      "kind": "trend",
+      "tag": "jennie",
+      "tempo": "K-pop, medium",
+      "moves": "the SOLO choreo: a hand brushing the shoulder, sharp arm extensions, a slow body wave and independent attitude"
+    },
+    {
+      "title": "Supernova",
+      "artist": "aespa",
+      "kind": "trend",
+      "tag": "aespa",
+      "tempo": "futuristic K-pop, medium-fast",
+      "moves": "the Supernova choreo: arms making an explosion opening outward, sharp shoulder pops, galaxy arm sweeps"
+    },
+    {
+      "title": "Whiplash",
+      "artist": "aespa",
+      "kind": "trend",
+      "tag": "whiplash",
+      "tempo": "sharp electro K-pop, medium-fast",
+      "moves": "the Whiplash choreo: a sharp head whip on \"whiplash\", fast arm cuts, cold confident stare"
+    },
+    {
+      "title": "Armageddon",
+      "artist": "aespa",
+      "kind": "trend",
+      "tag": "aespa",
+      "tempo": "hard K-pop, medium-fast",
+      "moves": "the Armageddon choreo: powerful arm swings, a stomp, sharp head and arm hits"
+    },
+    {
+      "title": "Dirty Work",
+      "artist": "aespa",
+      "kind": "trend",
+      "tag": "aespa",
+      "tempo": "hip-hop K-pop, medium",
+      "moves": "the Dirty Work choreo: brushing off the shoulders, a smooth bounce, sharp hip-hop groove"
+    },
+    {
+      "title": "How Sweet",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "howsweet",
+      "tempo": "bouncy K-pop, medium-fast",
+      "moves": "the How Sweet choreo: light bouncy steps, a hand gesture \"you are so sweet\", quick footwork in place"
+    },
+    {
+      "title": "Hype Boy",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "hypeboy",
+      "tempo": "light K-pop, medium",
+      "moves": "the Hype Boy hook: hands pressed together and swaying side to side, the light kicking steps, a playful head bob"
+    },
+    {
+      "title": "OMG",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "newjeans",
+      "tempo": "R&B K-pop, medium",
+      "moves": "the OMG choreo: hands on cheeks surprised, a light sway, a soft hand-roll and a cute smile"
+    },
+    {
+      "title": "ETA",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "newjeans",
+      "tempo": "fast K-pop, fast",
+      "moves": "the ETA choreo: checking a pretend watch, pointing, quick steps and a sassy face"
+    },
+    {
+      "title": "Supernatural",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "supernatural",
+      "tempo": "new-jack-swing K-pop, medium",
+      "moves": "the Supernatural choreo: retro hand claps, a soft body roll, gentle side bounces and smooth wrist rolls"
+    },
+    {
+      "title": "Attention",
+      "artist": "NewJeans",
+      "kind": "trend",
+      "tag": "newjeans",
+      "tempo": "light K-pop, medium",
+      "moves": "the Attention choreo: hands framing the eyes, a light bounce, the soft side-to-side wave of the arms"
+    },
+    {
+      "title": "Cherish (My Love)",
+      "artist": "ILLIT",
+      "kind": "trend",
+      "tag": "illit",
+      "tempo": "cute K-pop, medium",
+      "moves": "the Cherish choreo: hands cradling something precious to the chest, cute swaying, gentle steps"
+    },
+    {
+      "title": "Tick-Tack",
+      "artist": "ILLIT",
+      "kind": "trend",
+      "tag": "illit",
+      "tempo": "cute K-pop, medium-fast",
+      "moves": "the Tick-Tack hook: arms ticking like a clock hand on the beat, cute head tilts, small bounces"
+    },
+    {
+      "title": "Lucky Girl Syndrome",
+      "artist": "ILLIT",
+      "kind": "trend",
+      "tag": "illit",
+      "tempo": "bouncy K-pop, medium",
+      "moves": "the Lucky Girl Syndrome choreo: crossing fingers for luck, a happy bounce, playful hand flicks"
+    },
+    {
+      "title": "NOT CUTE ANYMORE",
+      "artist": "ILLIT",
+      "kind": "trend",
+      "tag": "illit",
+      "tempo": "playful K-pop, medium",
+      "moves": "the NOT CUTE ANYMORE choreo: a cute pose then a sharp cool face change, a shoulder shrug, confident hits"
+    },
+    {
+      "title": "SPAGHETTI (feat. j-hope of BTS)",
+      "artist": "LE SSERAFIM & j-hope",
+      "kind": "trend",
+      "tag": "spaghetti",
+      "tempo": "hip-hop K-pop, medium",
+      "moves": "the SPAGHETTI choreo: twirling a fork in the air, a wiggle of the hips, playful points and bounces"
+    },
+    {
+      "title": "EASY",
+      "artist": "LE SSERAFIM",
+      "kind": "trend",
+      "tag": "lesserafim",
+      "tempo": "trap K-pop, medium",
+      "moves": "the EASY choreo: smooth slow body rolls, a relaxed shoulder bounce, a cool hand wave"
+    },
+    {
+      "title": "Smart",
+      "artist": "LE SSERAFIM",
+      "kind": "trend",
+      "tag": "lesserafim",
+      "tempo": "afrobeat K-pop, medium",
+      "moves": "the Smart choreo: tapping the temple \"smart\", a sassy walk, sharp hip-hop arm lines"
+    },
+    {
+      "title": "CRAZY",
+      "artist": "LE SSERAFIM",
+      "kind": "trend",
+      "tag": "lesserafim",
+      "tempo": "house K-pop, fast",
+      "moves": "the CRAZY choreo: voguing hand frames around the face, fast arm hits, a playful crazy face"
+    },
+    {
+      "title": "ANTIFRAGILE",
+      "artist": "LE SSERAFIM",
+      "kind": "trend",
+      "tag": "antifragile",
+      "tempo": "latin K-pop, medium",
+      "moves": "the ANTIFRAGILE hook: arms crossing at the wrists, the \"anti-ti-ti\" bounce, sharp power hits"
+    },
+    {
+      "title": "Perfect Night",
+      "artist": "LE SSERAFIM",
+      "kind": "trend",
+      "tag": "lesserafim",
+      "tempo": "bright pop, medium-fast",
+      "moves": "the Perfect Night choreo: light bouncy steps, a clap, a soft hip sway, a happy smile"
+    },
+    {
+      "title": "HEYA",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "K-pop, medium-fast",
+      "moves": "the HEYA choreo: graceful fan-like arm movements, a sharp tiger claw pose, elegant steps"
+    },
+    {
+      "title": "I AM",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "anthem K-pop, medium-fast",
+      "moves": "the I AM choreo: hands opening wide on \"I am\", proud chest-up stance, strong arm lines"
+    },
+    {
+      "title": "Kitsch",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "sassy K-pop, medium",
+      "moves": "the Kitsch choreo: cute hand flicks, a playful shoulder bounce, quirky head tilts"
+    },
+    {
+      "title": "After LIKE",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "disco K-pop, medium-fast",
+      "moves": "the After LIKE hook: disco hand rolls, finger points up and down, a light bounce"
+    },
+    {
+      "title": "LOVE DIVE",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "elegant K-pop, medium",
+      "moves": "the LOVE DIVE hook: hands making a diving motion forward, a slow hip sway, a flirty finger wave"
+    },
+    {
+      "title": "REBEL HEART",
+      "artist": "IVE",
+      "kind": "trend",
+      "tag": "ive",
+      "tempo": "anthem K-pop, medium-fast",
+      "moves": "the REBEL HEART choreo: strong fist raised, determined arm swings, powerful stomps"
+    },
+    {
+      "title": "Strategy",
+      "artist": "TWICE",
+      "kind": "trend",
+      "tag": "twice",
+      "tempo": "bright pop, medium",
+      "moves": "the Strategy choreo: a finger tapping the head like planning, sharp hits, confident walk"
+    },
+    {
+      "title": "TT",
+      "artist": "TWICE",
+      "kind": "trend",
+      "tag": "twice",
+      "tempo": "cute K-pop, medium",
+      "moves": "the TT hook: hands making crying \"T T\" faces under the eyes, cute sway side to side"
+    },
+    {
+      "title": "FANCY",
+      "artist": "TWICE",
+      "kind": "trend",
+      "tag": "twice",
+      "tempo": "K-pop, medium",
+      "moves": "the FANCY choreo: hands sweeping like painting, a soft body roll, elegant hand frames"
+    },
+    {
+      "title": "Dance The Night Away",
+      "artist": "TWICE",
+      "kind": "trend",
+      "tag": "twice",
+      "tempo": "summer K-pop, medium-fast",
+      "moves": "the Dance The Night Away choreo: arms waving like ocean waves, light jumps, summery bounces"
+    },
+    {
+      "title": "SHEESH",
+      "artist": "BABYMONSTER",
+      "kind": "trend",
+      "tag": "babymonster",
+      "tempo": "hard hip-hop K-pop, medium",
+      "moves": "the SHEESH choreo: a sharp \"sheesh\" hand shake, cool attitude stomps, strong hip-hop hits"
+    },
+    {
+      "title": "DRIP",
+      "artist": "BABYMONSTER",
+      "kind": "trend",
+      "tag": "babymonster",
+      "tempo": "hip-hop K-pop, medium",
+      "moves": "the DRIP choreo: hands dripping down from the face, a shoulder roll, swaggy hip-hop bounce"
+    },
+    {
+      "title": "Sticky",
+      "artist": "KISS OF LIFE",
+      "kind": "trend",
+      "tag": "sticky",
+      "tempo": "summer R&B pop, medium",
+      "moves": "the Sticky choreo: hands sticking together and pulling apart, a smooth body wave, playful smile"
+    },
+    {
+      "title": "Super Lady",
+      "artist": "i-dle",
+      "kind": "trend",
+      "tag": "idle",
+      "tempo": "powerful K-pop, medium-fast",
+      "moves": "the Super Lady choreo: power poses, strong arm hits, a confident strut"
+    },
+    {
+      "title": "WANNABE",
+      "artist": "ITZY",
+      "kind": "trend",
+      "tag": "itzy",
+      "tempo": "hard K-pop, medium-fast",
+      "moves": "the WANNABE choreo: a pointing finger \"I wanna be me\", a cool walk forward, sharp arm swings"
+    },
+    {
+      "title": "DALLA DALLA",
+      "artist": "ITZY",
+      "kind": "trend",
+      "tag": "itzy",
+      "tempo": "hard K-pop, medium-fast",
+      "moves": "the DALLA DALLA choreo: a hand on the chest then pushing out, the signature shoulder dance, confident hits"
+    },
+    {
+      "title": "Butter",
+      "artist": "방탄소년단 (BTS)",
+      "kind": "trend",
+      "tag": "butter",
+      "tempo": "smooth pop, medium",
+      "moves": "the Butter choreo: smooth sliding steps, hands gliding like butter, a cool point to the camera"
+    },
+    {
+      "title": "Permission to Dance",
+      "artist": "BTS",
+      "kind": "trend",
+      "tag": "permissiontodance",
+      "tempo": "happy pop, medium",
+      "moves": "the Permission to Dance hook: hands signing in sign language (fun, dance, peace), a cheerful bounce"
+    },
+    {
+      "title": "Standing Next to You",
+      "artist": "Jung Kook",
+      "kind": "trend",
+      "tag": "jungkook",
+      "tempo": "funky pop, medium",
+      "moves": "the Standing Next to You choreo: smooth Michael-Jackson-style shoulder pops, a slide, sharp arm lines"
+    },
+    {
+      "title": "plot twist",
+      "artist": "TWS",
+      "kind": "trend",
+      "tag": "tws",
+      "tempo": "fresh K-pop, medium-fast",
+      "moves": "the plot twist choreo: a playful point, bouncy jumps, cute hand claps"
+    },
+    {
+      "title": "Gnarly",
+      "artist": "KATSEYE",
+      "kind": "trend",
+      "tag": "gnarly",
+      "tempo": "hyper pop, fast",
+      "moves": "the Gnarly choreo: tongue-out fierce face, sharp shoulder pops, quirky arm hits"
+    },
+    {
+      "title": "Gabriela",
+      "artist": "KATSEYE",
+      "kind": "trend",
+      "tag": "gabriela",
+      "tempo": "latin pop, medium",
+      "moves": "the Gabriela choreo: Latin hip sways, a dramatic hand sweep, a proud flamenco-style stance"
+    },
+    {
+      "title": "Touch",
+      "artist": "KATSEYE",
+      "kind": "trend",
+      "tag": "katseye",
+      "tempo": "light pop, medium",
+      "moves": "the Touch choreo: a soft hand touch toward the camera, gentle sway, cute bounces"
+    },
+    {
+      "title": "Taste",
+      "artist": "Sabrina Carpenter",
+      "kind": "trend",
+      "tag": "taste",
+      "tempo": "pop-rock, medium-fast",
+      "moves": "the Taste choreo: a finger licking gesture \"taste\", sassy hip sway, a confident wink"
+    },
+    {
+      "title": "HOT TO GO!",
+      "artist": "Chappell Roan",
+      "kind": "trend",
+      "tag": "hottogo",
+      "tempo": "cheer-pop, fast",
+      "moves": "the HOT TO GO! dance: spelling H-O-T T-O G-O with the arms like a cheer, then clapping"
+    },
+    {
+      "title": "Apple",
+      "artist": "Charli xcx",
+      "kind": "trend",
+      "tag": "appledance",
+      "tempo": "electro pop, medium",
+      "moves": "the Apple dance: shoulder pops on the beat, the side-to-side \"apple\" arm pump, a stomp and a playful hand roll"
+    },
+    {
+      "title": "360",
+      "artist": "Charli xcx",
+      "kind": "trend",
+      "tag": "charlixcx",
+      "tempo": "club pop, medium",
+      "moves": "the 360 groove: a cool slow bounce, sunglasses-adjust hand, a smooth hip sway"
+    },
+    {
+      "title": "Houdini",
+      "artist": "Dua Lipa",
+      "kind": "trend",
+      "tag": "dualipa",
+      "tempo": "disco pop, medium-fast",
+      "moves": "the Houdini choreo: a magic hand flick like disappearing, disco arm sweeps, a light bounce"
+    },
+    {
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "kind": "trend",
+      "tag": "levitating",
+      "tempo": "disco pop, medium",
+      "moves": "the Levitating dance: arms floating up as if levitating, disco shoulder shimmies, a side-to-side step"
+    },
+    {
+      "title": "Training Season",
+      "artist": "Dua Lipa",
+      "kind": "trend",
+      "tag": "dualipa",
+      "tempo": "dance pop, medium",
+      "moves": "the Training Season choreo: athletic arm swings, a confident walk, sharp shoulder hits"
+    },
+    {
+      "title": "Water",
+      "artist": "Tyla",
+      "kind": "trend",
+      "tag": "waterchallenge",
+      "tempo": "amapiano, medium",
+      "moves": "the Water dance: a slow, controlled body wave and hand waves like water (modest, never a twerk)"
+    },
+    {
+      "title": "CHANEL",
+      "artist": "Tyla",
+      "kind": "trend",
+      "tag": "tyla",
+      "tempo": "amapiano pop, medium",
+      "moves": "the CHANEL groove: an elegant hand pose by the face, a slow shoulder roll, a confident walk"
+    },
+    {
+      "title": "PUSH 2 START",
+      "artist": "Tyla",
+      "kind": "trend",
+      "tag": "tyla",
+      "tempo": "amapiano, medium",
+      "moves": "the PUSH 2 START dance: a push forward with the palms, a slow wind of the arms, chill amapiano bounce"
+    },
+    {
+      "title": "Tshwala Bam (feat. S.N.E, EeQue)",
+      "artist": "TitoM & Yuppe",
+      "kind": "trend",
+      "tag": "tshwalabam",
+      "tempo": "amapiano, medium",
+      "moves": "the Tshwala Bam dance: amapiano shuffle with relaxed shoulders, a slow arm sway and a calm happy groove"
+    },
+    {
+      "title": "Woman",
+      "artist": "Doja Cat",
+      "kind": "trend",
+      "tag": "dojacat",
+      "tempo": "afro-pop, medium",
+      "moves": "the Woman dance: Afro-pop shoulder shimmies, a proud chest-up walk, hands sliding down the arms"
+    },
+    {
+      "title": "Say So",
+      "artist": "Doja Cat",
+      "kind": "trend",
+      "tag": "sayso",
+      "tempo": "disco pop, medium",
+      "moves": "the Say So dance: hand rolls and the arm pull toward herself, a shoulder shimmy, the iconic \"say so\" point"
+    },
+    {
+      "title": "Bloody Mary",
+      "artist": "Lady Gaga",
+      "kind": "trend",
+      "tag": "wednesdaydance",
+      "tempo": "dark pop, medium",
+      "moves": "the Bloody Mary dance: slow dramatic arm lines, head tilts, the Wednesday-style stiff arm moves"
+    },
+    {
+      "title": "Abracadabra",
+      "artist": "Lady Gaga",
+      "kind": "trend",
+      "tag": "abracadabra",
+      "tempo": "dance pop, fast",
+      "moves": "the Abracadabra choreo: magic hand flicks, a dramatic arm sweep, sharp disco hits"
+    },
+    {
+      "title": "Bling-Bang-Bang-Born",
+      "artist": "Creepy Nuts",
+      "kind": "trend",
+      "tag": "blingbangbangborn",
+      "tempo": "Japanese hip-hop, fast",
+      "moves": "the Bling-Bang-Bang-Born dance: quick hand slaps near the face in rhythm, bobbing head, the famous BBBB hand pattern"
+    },
+    {
+      "title": "Idol",
+      "artist": "YOASOBI",
+      "kind": "trend",
+      "tag": "idol",
+      "tempo": "J-pop, fast",
+      "moves": "the Idol dance: the wink hand pose on the eye, cute idol points, sharp J-pop arm hits"
+    },
+    {
+      "title": "Gasolina",
+      "artist": "Daddy Yankee",
+      "kind": "trend",
+      "tag": "gasolina",
+      "tempo": "reggaeton, medium-fast",
+      "moves": "the Gasolina groove: reggaeton bounce, hands rolling forward, a playful hip sway"
+    },
+    {
+      "title": "Danza Kuduro 2019 - Diamont Dr",
+      "artist": "Lucenzo & Don Omar & Big Ali",
+      "kind": "trend",
+      "tag": "danzakuduro",
+      "tempo": "latin party, medium-fast",
+      "moves": "the Danza Kuduro hook: arms swinging side to side together, the famous step in place with fist pumps"
+    },
+    {
+      "title": "Jerusalema (feat. Nomcebo Zikode)",
+      "artist": "Master KG",
+      "kind": "trend",
+      "tag": "jerusalema",
+      "tempo": "afro house, medium",
+      "moves": "the Jerusalema dance: the line-dance steps forward and back, a gentle shoulder roll and arms swinging, calm and joyful"
+    },
+    {
+      "title": "Calm Down",
+      "artist": "Rema",
+      "kind": "trend",
+      "tag": "calmdown",
+      "tempo": "afrobeats, medium",
+      "moves": "the Calm Down groove: relaxed Afrobeats sway, slow shoulder rolls, hands calming the air"
+    },
+    {
+      "title": "Savage Love (Laxed - Siren Beat)",
+      "artist": "Jawsh 685 & Jason Derulo",
+      "kind": "trend",
+      "tag": "savagelove",
+      "tempo": "island pop, medium",
+      "moves": "the Savage Love dance: hands drawing a heart then pulling apart, small bounces, arm crosses"
+    },
+    {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "kind": "trend",
+      "tag": "blindinglights",
+      "tempo": "synth pop, fast",
+      "moves": "the Blinding Lights dance: the arm swings and quick stepping in place from the TikTok trend, synth-pop bounce"
+    },
+    {
+      "title": "Toosie Slide",
+      "artist": "Drake",
+      "kind": "trend",
+      "tag": "toosieslide",
+      "tempo": "hip-hop, medium",
+      "moves": "the Toosie Slide: right foot up, left foot slide, left foot up, right foot slide, crossing arms then running in place"
+    },
+    {
+      "title": "Cha Cha Slide - Original Live Platinum Band Mix",
+      "artist": "DJ Casper",
+      "kind": "trend",
+      "tag": "chachaslide",
+      "tempo": "party line-dance, medium",
+      "moves": "the Cha Cha Slide: slide to the left, slide to the right, one hop, a stomp, then \"cha cha real smooth\""
+    },
+    {
+      "title": "Cupid Shuffle",
+      "artist": "Cupid",
+      "kind": "trend",
+      "tag": "cupidshuffle",
+      "tempo": "party line-dance, medium",
+      "moves": "the Cupid Shuffle: to the right shuffle, to the left shuffle, kick, kick, then walk it by herself"
+    },
+    {
+      "title": "BANG BANG BANG",
+      "artist": "BIGBANG",
+      "kind": "trend",
+      "tag": "bigbang",
+      "tempo": "EDM K-pop, fast",
+      "moves": "the BANG BANG BANG choreo: finger guns, arms swinging overhead, powerful bounces"
+    },
+    {
+      "title": "Sorry, Sorry",
+      "artist": "SUPER JUNIOR",
+      "kind": "trend",
+      "tag": "sorrysorry",
+      "tempo": "K-pop, medium",
+      "moves": "the Sorry, Sorry hook: rubbing her hands together fast, a sharp step forward, head nods"
+    },
+    {
+      "title": "Nobody",
+      "artist": "Wonder Girls",
+      "kind": "trend",
+      "tag": "nobody",
+      "tempo": "retro K-pop, medium",
+      "moves": "the Nobody dance: hands crossing in front then pushing away \"nobody but you\", a retro bounce"
+    },
+    {
+      "title": "Gee",
+      "artist": "Girls' Generation",
+      "kind": "trend",
+      "tag": "gee",
+      "tempo": "cute K-pop, medium-fast",
+      "moves": "the Gee dance: arms making a cute hand roll in front, little skips side to side, a shy face"
+    }
+  ],
+  "used": {
+    "Bebot|The Black Eyed Peas": 1796445964199,
+    "Supernatural|NewJeans": 1796447724671,
+    "Abracadabra|Lady Gaga": 1796521053586,
+    "Cupid Shuffle|Cupid": 1796447897224,
+    "Say So|Doja Cat": 1796520962471,
+    "Aray Ko - Budots|DJ KRZ": 1796523929938,
+    "SPAGHETTI (feat. j-hope of BTS)|LE SSERAFIM & j-hope": 1796570170078,
+    "Super Shy|NewJeans": 1796594475680
+  }
+}

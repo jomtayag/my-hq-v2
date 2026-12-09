@@ -1,0 +1,57 @@
+# Dependencies and builds
+node_modules/
+out/
+*.tsbuildinfo
+vendor/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Secrets and private data (never on GitHub)
+.env
+.env.*
+!.env.example
+**/accounts.json
+**/telegram.json
+**/telegram-pair.txt
+**/telegram-state.json
+**/telegram-sessions.json
+**/last-account.txt
+**/.omniroute.local.json
+data/state.json
+
+# Product-ad studio: browser profiles, generated media, runtime state
+workspace/product-ad/profiles/
+workspace/product-ad/jobs/
+workspace/product-ad/jobs-removed/
+workspace/product-ad/removed/
+workspace/product-ad/characters/
+workspace/product-ad/pets/
+workspace/product-ad/telegram-links/
+workspace/product-ad/fix-requests/
+workspace/product-ad/tmp/
+workspace/product-ad/calib/
+workspace/product-ad/models/
+workspace/product-ad/music/
+workspace/product-ad/tests/slash/
+workspace/product-ad/products.json
+workspace/product-ad/tiktok-views.json
+workspace/product-ad/sandwich-slots.json
+workspace/product-ad/angles-used.json
+workspace/product-ad/web/*.log
+workspace/product-ad/*.log
+
+# Backup copies made before edits
+*.before-*
+*.before-*.*
+
+# Media and logs
+*.mp4
+*.mov
+*.log
+
+# Unity
+workspace/LearnPlay/Library/
+workspace/LearnPlay/Temp/
+workspace/LearnPlay/Logs/
+workspace/LearnPlay/UserSettings/

@@ -1,0 +1,14 @@
+{
+  "activity": "letters",
+  "rounds": 5,
+  "items": [
+    { "id": "A", "label": "A", "color": "#E53935", "voice": "Voice/letter_A" },
+    { "id": "B", "label": "B", "color": "#1E88E5", "voice": "Voice/letter_B" },
+    { "id": "C", "label": "C", "color": "#43A047", "voice": "Voice/letter_C" },
+    { "id": "D", "label": "D", "color": "#FB8C00", "voice": "Voice/letter_D" },
+    { "id": "E", "label": "E", "color": "#8E24AA", "voice": "Voice/letter_E" },
+    { "id": "F", "label": "F", "color": "#D81B60", "voice": "Voice/letter_F" },
+    { "id": "G", "label": "G", "color": "#00897B", "voice": "Voice/letter_G" },
+    { "id": "H", "label": "H", "color": "#F4511E", "voice": "Voice/letter_H" }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+profiles/
+accounts.json
+calibration.json
+jobs/
+calib/
+upload/
+products.json
+
+.omniroute.local.json
+.env

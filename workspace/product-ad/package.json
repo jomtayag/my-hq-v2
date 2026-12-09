@@ -1,0 +1,17 @@
+{
+  "name": "product-ad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "30-second UGC product ad: 3 chained 10s Google Flow clips, Filipino dialogue, ffmpeg assembly",
+  "bin": {
+    "product-ad": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "web": "node web/server.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

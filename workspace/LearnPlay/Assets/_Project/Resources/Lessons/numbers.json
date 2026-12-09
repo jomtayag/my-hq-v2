@@ -1,0 +1,14 @@
+{
+  "activity": "numbers",
+  "rounds": 5,
+  "items": [
+    { "id": "1", "count": 1, "color": "#E53935", "voice": "Voice/number_1" },
+    { "id": "2", "count": 2, "color": "#1E88E5", "voice": "Voice/number_2" },
+    { "id": "3", "count": 3, "color": "#43A047", "voice": "Voice/number_3" },
+    { "id": "4", "count": 4, "color": "#FB8C00", "voice": "Voice/number_4" },
+    { "id": "5", "count": 5, "color": "#8E24AA", "voice": "Voice/number_5" },
+    { "id": "6", "count": 6, "color": "#D81B60", "voice": "Voice/number_6" },
+    { "id": "7", "count": 7, "color": "#00897B", "voice": "Voice/number_7" },
+    { "id": "8", "count": 8, "color": "#F4511E", "voice": "Voice/number_8" }
+  ]
+}

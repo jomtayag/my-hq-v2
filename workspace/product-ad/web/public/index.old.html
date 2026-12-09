@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Ad Studio</title>
+<style>
+:root {
+  --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e4dfd4;
+  --accent: #d9480f; --accent-soft: #fff0e6; --ok: #2b8a3e; --ok-soft: #ebfbee; --warn: #e67700; --warn-soft: #fff4e0;
+  --err: #c92a2a; --err-soft: #fff0f0; --run: #1971c2; --run-soft: #e7f1ff; --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151412; --panel: #1f1d1a; --ink: #f1ede6; --muted: #a39d92; --line: #34312c;
+    --accent: #ff8a4c; --accent-soft: #3a2518; --ok: #69db7c; --ok-soft: #17301d; --warn: #ffc078; --warn-soft: #3a2c14;
+    --err: #ff8787; --err-soft: #3a1a1a; --run: #74c0fc; --run-soft: #142a3e; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+header h1 span { color: var(--accent); }
+nav { display: flex; gap: 4px; }
+nav button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font: inherit; color: var(--muted); cursor: pointer; }
+nav button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.credits { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+.chip { padding: 3px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+.chip.full { color: var(--ok); border-color: var(--ok); }
+main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } main { padding: 16px; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+h3 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+input[type=text], input[type=date], input[type=time], textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+textarea { min-height: 76px; resize: vertical; }
+.drop { border: 2px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; color: var(--muted); background: var(--bg); }
+.drop.has { border-style: solid; border-color: var(--accent); }
+.drop img { max-height: 140px; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto 6px; }
+.chars { display: flex; gap: 8px; flex-wrap: wrap; }
+.chars img { width: 56px; height: 72px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+.chars img.on { border-color: var(--accent); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ok { background: var(--ok); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.small { padding: 6px 11px; font-size: 13px; }
+.muted { color: var(--muted); font-size: 13px; }
+.toggle { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; }
+.joblist { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.jobitem { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; }
+.jobitem:hover { background: var(--bg); }
+.jobitem.on { border-color: var(--accent); background: var(--accent-soft); }
+.jobitem img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; background: var(--bg); }
+.jobitem .t { font-weight: 600; font-size: 14px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.b-running, .b-queued { background: var(--run-soft); color: var(--run); }
+.b-waiting { background: var(--warn-soft); color: var(--warn); }
+.b-error { background: var(--err-soft); color: var(--err); }
+.b-done, .b-manual { background: var(--ok-soft); color: var(--ok); }
+.steps { display: flex; gap: 4px; margin: 6px 0 16px; }
+.steps div { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps div.done { background: var(--ok); }
+.steps div.cur { background: var(--accent); animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.status { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; margin-bottom: 16px; }
+.status.running, .status.queued { background: var(--run-soft); }
+.status.waiting { background: var(--warn-soft); }
+.status.error { background: var(--err-soft); }
+.status.done, .status.manual { background: var(--ok-soft); }
+.spin { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: r 0.9s linear infinite; color: var(--run); flex: none; }
+@keyframes r { to { transform: rotate(360deg); } }
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .clips { grid-template-columns: 1fr; } }
+.clip { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--bg); }
+.clip.waitme { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+video { width: 100%; border-radius: 10px; background: #000; display: block; aspect-ratio: 9/16; object-fit: contain; }
+.ph { aspect-ratio: 9/16; border-radius: 10px; background: var(--line); display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.issues { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+.ok-line { color: var(--ok); font-size: 13px; font-weight: 600; }
+.bad-line { color: var(--err); font-size: 13px; font-weight: 600; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.thumbs figure { margin: 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; }
+.thumbs figure.on { border-color: var(--accent); }
+.thumbs img { width: 100%; display: block; }
+pre.log { background: #12110f; color: #d8d3c8; border-radius: 12px; padding: 12px; font: 12px/1.45 ui-monospace, Consolas, monospace; max-height: 300px; overflow: auto; white-space: pre-wrap; }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 12px; }
+.redo { margin-top: 10px; }
+.products { display: flex; flex-direction: column; gap: 22px; }
+.prod h2 { display: flex; gap: 10px; align-items: center; }
+.prod h2 img { width: 44px; height: 44px; object-fit: contain; background: var(--bg); border-radius: 10px; }
+.ads { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.ad { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ad video { max-height: 460px; }
+.caption { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; }
+.tags { color: var(--run); font-size: 13px; margin-top: 6px; }
+.empty { text-align: center; padding: 40px; color: var(--muted); }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+a { color: var(--run); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Product Ad <span>Studio</span></h1>
+  <nav><button id="tab-make" class="on">Make an ad</button><button id="tab-products">Products</button></nav>
+  <div class="credits" id="credits"></div>
+</header>
+<main>
+  <section id="view-make" class="grid">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card">
+        <h2>New ad</h2>
+        <label>Product image</label>
+        <div class="drop" id="drop-product">Click or drop the product photo</div>
+        <input type="file" id="file-product" accept="image/*" hidden>
+        <label>Product name</label>
+        <input type="text" id="product-name" placeholder="e.g. Bear Brand Fortified">
+        <label>Character</label>
+        <div class="chars" id="chars"></div>
+        <div class="drop" id="drop-char" style="margin-top:8px">or upload a new character photo</div>
+        <input type="file" id="file-char" accept="image/*" hidden>
+        <label>Notes (optional): promo, price, CTA, outfit or background wishes</label>
+        <textarea id="notes" placeholder="e.g. Buy 1 Take 1 until Nov 30. Yellow basket. Kitchen background."></textarea>
+        <div class="toggle"><input type="checkbox" id="approval" checked><label for="approval" style="margin:0;color:var(--ink)">Ask me to approve each step</label></div>
+        <div class="row" style="margin-top:16px"><button class="btn" id="start">Start the ad</button><span class="muted" id="start-msg"></span></div>
+      </div>
+      <div class="card">
+        <h2>Ads</h2>
+        <div class="joblist" id="joblist"></div>
+      </div>
+    </div>
+    <div class="card" id="detail"><div class="empty">Send a product image to start, or pick an ad on the left.</div></div>
+  </section>
+  <section id="view-products" hidden><div class="products" id="products"></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let overview = { jobs: [], credits: [], characters: [] };
+let selected = null, detail = null, productImg = null, charImg = null, charFrom = null, thumbPick = null;
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || 'request failed');
+  return j;
+}
+
+// ----- tabs -----
+function tab(name) {
+  $('#tab-make').classList.toggle('on', name === 'make'); $('#tab-products').classList.toggle('on', name === 'products');
+  $('#view-make').hidden = name !== 'make'; $('#view-products').hidden = name !== 'products';
+  try { localStorage.setItem('tab', name); } catch {}
+  if (name === 'products') renderProducts();
+}
+$('#tab-make').onclick = () => tab('make'); $('#tab-products').onclick = () => tab('products');
+
+// ----- image pickers -----
+function picker(drop, input, onImg) {
+  drop.onclick = () => input.click();
+  const read = (file) => { if (!file) return; const fr = new FileReader(); fr.onload = () => onImg(fr.result); fr.readAsDataURL(file); };
+  input.onchange = () => read(input.files[0]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('has'); };
+  drop.ondragleave = () => drop.classList.remove('has');
+  drop.ondrop = (e) => { e.preventDefault(); read(e.dataTransfer.files[0]); };
+}
+picker($('#drop-product'), $('#file-product'), (d) => { productImg = d; $('#drop-product').innerHTML = `<img src="${d}">Change`; $('#drop-product').classList.add('has'); });
+picker($('#drop-char'), $('#file-char'), (d) => { charImg = d; charFrom = null; $('#drop-char').innerHTML = `<img src="${d}">New character`; $('#drop-char').classList.add('has'); renderChars(); });
+
+function renderChars() {
+  const cs = overview.characters || [];
+  if (!charImg && !charFrom && cs[0]) charFrom = cs[0].job;
+  $('#chars').innerHTML = cs.map((c) => `<img src="${c.url}" data-job="${c.job}" class="${!charImg && charFrom === c.job ? 'on' : ''}" title="Used in ${esc(c.job)}">`).join('') || '<span class="muted">No characters yet: upload one below.</span>';
+  $('#chars').querySelectorAll('img').forEach((im) => im.onclick = () => { charFrom = im.dataset.job; charImg = null; $('#drop-char').textContent = 'or upload a new character photo'; $('#drop-char').classList.remove('has'); renderChars(); });
+}
+
+$('#start').onclick = async () => {
+  if (!productImg) return toast('Add the product image first');
+  if (!$('#product-name').value.trim()) return toast('Type the product name');
+  $('#start').disabled = true; $('#start-msg').textContent = 'Starting…';
+  try {
+    const r = await api('/api/jobs', { productImage: productImg, productName: $('#product-name').value, characterImage: charImg, characterFrom: charFrom, notes: $('#notes').value, approval: $('#approval').checked });
+    selected = r.job; productImg = null; $('#drop-product').textContent = 'Click or drop the product photo'; $('#drop-product').classList.remove('has');
+    $('#product-name').value = ''; $('#notes').value = ''; $('#start-msg').textContent = '';
+    toast('Ad started'); await refresh();
+  } catch (e) { $('#start-msg').textContent = e.message; }
+  $('#start').disabled = false;
+};
+
+// ----- lists -----
+function badge(j) {
+  const t = { running: 'Working', queued: 'Queued', waiting: 'Needs you', error: 'Stopped', done: 'Done', manual: 'Done' }[j.status] || j.status;
+  return `<span class="badge b-${j.status}">${t}</span>`;
+}
+function renderList() {
+  $('#credits').innerHTML = (overview.credits || []).map((c) => `<span class="chip ${c.credits >= 15 ? 'full' : ''}" title="Google Flow credits">${c.id} · ${c.credits ?? '?'}</span>`).join('');
+  $('#joblist').innerHTML = overview.jobs.map((j) => `<div class="jobitem ${selected === j.job ? 'on' : ''}" data-job="${j.job}">
+    <img src="${j.product || ''}" alt=""><div style="flex:1;min-width:0"><div class="t">${esc(j.title)}</div><div class="muted">${esc(j.job)}</div></div>${badge(j)}</div>`).join('') || '<div class="muted">No ads yet.</div>';
+  $('#joblist').querySelectorAll('.jobitem').forEach((el) => el.onclick = () => { selected = el.dataset.job; thumbPick = null; loadDetail(); renderList(); });
+}
+
+// ----- detail -----
+async function loadDetail() {
+  if (!selected) return;
+  try { detail = await api('/api/jobs/' + selected); renderDetail(); } catch {}
+}
+async function doAct(action, body = {}) {
+  try { await api(`/api/jobs/${selected}/${action}`, body); toast(action === 'approve' ? 'Approved' : action === 'redo' ? 'Redo started' : 'OK'); await refresh(); }
+  catch (e) { toast(e.message); }
+}
+function clipCard(c, d) {
+  const waiting = d.status === 'waiting' && d.stage === `review-clip${c.n}`;
+  const speech = c.speech ? (c.speech.ok ? `<div class="ok-line">Speech OK</div>` : c.cutOut ? `<div class="ok-line">Stumble cut out in the edit</div>` : `<div class="bad-line">Speech: ${esc(c.speech.problems.join('; '))}</div>`) : '';
+  const ai = c.ai ? (c.ai.ok ? `<div class="ok-line">AI check: looks right</div>` : `<div class="bad-line">AI check found issues</div>`) + (c.ai.issues?.length ? `<ul class="issues">${c.ai.issues.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '') : '';
+  return `<div class="clip ${waiting ? 'waitme' : ''}">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Clip ${c.n}</b><span class="muted">${c.account || ''}</span></div>
+    ${c.video ? `<video src="${c.video}" controls preload="metadata"></video>` : `<div class="ph">${d.stage === 'clip' + c.n && d.status === 'running' ? 'Generating…' : 'Not made yet'}</div>`}
+    <div class="muted" style="margin-top:8px">“${esc(c.dialogue)}”</div>
+    ${speech}${ai}
+    ${waiting ? `<div class="row" style="margin-top:10px"><button class="btn ok small" data-act="approve">Approve clip ${c.n}</button></div>
+      <div class="redo"><textarea id="redo-note" placeholder="What is wrong? (for a redo: 15 credits)"></textarea>
+      <button class="btn ghost small" data-act="redo">Redo clip ${c.n}</button></div>` : ''}
+  </div>`;
+}
+function renderDetail() {
+  const d = detail; if (!d) return;
+  const keep = document.activeElement?.id === 'redo-note' ? document.activeElement.value : null;
+  const cur = d.stageIndex;
+  const steps = d.stages.map((s, i) => `<div class="${i < cur || d.status === 'done' ? 'done' : i === cur ? 'cur' : ''}" title="${esc(s.label)}"></div>`).join('');
+  const st = d.status;
+  let action = '';
+  if (st === 'waiting' && d.stage === 'review-plan') {
+    action = `<div class="card" style="margin-bottom:16px;background:var(--bg)"><h2>Approve the plan</h2>
+      ${d.plan?.clips ? d.plan.clips.map((c, i) => `<p><b>Clip ${i + 1} · ${esc(c.beat)}</b><br>“${esc(c.dialogue)}”<br><span class="muted">${esc(c.action)}</span></p>`).join('') : ''}
+      <div class="row"><button class="btn ok" data-act="approve">Approve plan</button></div>
+      <div class="redo"><textarea id="redo-note" placeholder="Change something in the plan"></textarea><button class="btn ghost small" data-act="redo">Rewrite plan</button></div></div>`;
+  }
+  if (st === 'error') action = `<div class="row" style="margin-bottom:16px"><button class="btn" data-act="resume">Resume</button><span class="muted">Continues from this step. Credits already spent are never spent again.</span></div>`;
+  const thumbs = d.thumbs.length ? `<h3>Thumbnails</h3><div class="thumbs">${d.thumbs.map((t) => `<figure data-k="${t.k}" class="${(thumbPick ?? d.thumb ?? 1) === t.k ? 'on' : ''}"><img src="${t.img}" alt=""></figure>`).join('')}</div>
+    ${st === 'waiting' && d.stage === 'pick-thumb' ? `<div class="row" style="margin-top:10px"><button class="btn ok" data-act="pick">Use thumbnail ${thumbPick ?? 1}</button></div>` : ''}` : '';
+  const final = d.final ? `<h3>Final video</h3><div style="max-width:320px"><video src="${d.final}" controls preload="metadata"></video></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost small" data-open="${d.job}" data-what="final">Open file location</button></div>` : '';
+  const cap = d.caption ? captionBox(d.caption) : '';
+  $('#detail').innerHTML = `
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(d.title)}</h2>
+      <div class="row"><button class="btn ghost small" data-open="${d.job}" data-what="">Open ad folder</button>
+      <label class="toggle" style="margin:0"><input type="checkbox" id="appr" ${d.approval ? 'checked' : ''}> Ask me to approve</label></div></div>
+    <div class="steps">${steps}</div>
+    <div class="status ${st}">${st === 'running' ? '<div class="spin"></div>' : ''}<div><b>${esc(d.stageLabel)}</b>${d.message && d.message !== d.stageLabel ? `<div class="muted">${esc(d.message)}</div>` : ''}</div></div>
+    ${action}
+    <h3>Clips</h3><div class="clips">${d.clips.map((c) => clipCard(c, d)).join('')}</div>
+    ${thumbs}${final}${cap}${tiktokBox(d)}
+    ${d.drive?.length ? `<h3>Google Drive</h3>${d.drive.map((u) => `<a href="${u.url}" target="_blank" rel="noopener">${esc(u.title)}</a>`).join('<br>')}` : ''}
+    <details><summary>Activity log</summary><pre class="log" id="log">${esc(d.log || '')}</pre></details>
+    ${d.brief ? `<details><summary>Product research</summary><pre class="log">${esc(d.brief)}</pre></details>` : ''}`;
+  if (keep !== null && $('#redo-note')) { $('#redo-note').value = keep; $('#redo-note').focus(); }
+  const lg = $('#log'); if (lg) lg.scrollTop = lg.scrollHeight;
+  $('#appr').onchange = (e) => doAct('approval', { on: e.target.checked });
+  $('#detail').querySelectorAll('[data-act]').forEach((b) => b.onclick = () => {
+    const a = b.dataset.act;
+    if (a === 'redo') { const note = $('#redo-note')?.value.trim(); if (!note) return toast('Say what is wrong first'); return doAct('redo', { note }); }
+    if (a === 'pick') return doAct('approve', { thumb: thumbPick ?? 1 });
+    doAct(a);
+  });
+  $('#detail').querySelectorAll('.thumbs figure').forEach((f) => f.onclick = () => { thumbPick = Number(f.dataset.k); renderDetail(); });
+  bindCopy($('#detail'));
+}
+function captionBox(c) {
+  const tags = (c.hashtags || []).join(' ');
+  const all = `${c.caption}\n\n${tags}`;
+  return `<h3>Caption</h3><div class="caption">${esc(c.caption)}<div class="tags">${esc(tags)}</div></div>
+    <div class="row" style="margin-top:8px"><button class="btn small" data-copy="${esc(all)}">Copy caption + hashtags</button></div>`;
+}
+// TikTok scheduling box (the user always clicks Schedule in the TikTok window).
+function tiktokBox(a) {
+  if (!a.final || !a.caption) return '';
+  const t = a.tiktok || {};
+  const head = '<h3>TikTok</h3>';
+  if (t.manual) return `${head}<div class="row"><span class="ok-line">Already posted (marked)</span><button class="btn ghost small" data-tt-unmark="${a.job}">Undo</button></div>`;
+  if (t.scheduled) return `${head}<div class="ok-line">Scheduled for ${esc(t.date)} ${esc(t.time)}</div>`;
+  if (['queued', 'filling'].includes(t.status)) return `${head}<div class="row"><div class="spin"></div><span>Filling the TikTok form for ${esc(t.date)} ${esc(t.time)}…</span></div>`;
+  if (t.status === 'filled') return `${head}<div class="status waiting" style="display:block"><b>Form filled.</b> Check it in the TikTok window, then click <b>Schedule</b> there.
+    <div class="muted">${esc(t.summary || '')}</div>
+    <div class="row" style="margin-top:8px"><button class="btn ok small" data-tt-done="${a.job}">I clicked Schedule</button><button class="btn ghost small" data-tt-cancel="${a.job}">Cancel</button></div></div>`;
+  const slot = overview.nextSlot || {};
+  const warn = a.sensitive ? `<div class="status waiting" style="display:block;margin-bottom:8px"><b>Sensitive product</b> (skin, acne, hair loss…): TikTok checks health and beauty claims strictly. The video gets "Individual results may vary." at the end and the caption a results line. Check there is no timeframe or promise.</div>` : '';
+  const busy = overview.tiktokHold && overview.tiktokHold !== a.job;
+  return `${head}${warn}${t.status === 'error' ? `<div class="bad-line">Last try: ${esc(t.summary || 'failed')}</div>` : ''}
+    <div class="row" style="align-items:end">
+      <div><label style="margin-top:0">Date</label><input type="date" id="tt-date-${a.job}" value="${esc(t.date && t.status === 'error' ? t.date : slot.date || '')}"></div>
+      <div><label style="margin-top:0">Time</label><input type="time" step="300" id="tt-time-${a.job}" value="${esc(t.time && t.status === 'error' ? t.time : slot.time || '18:00')}"></div>
+    </div>
+    <label>Product to link: its real name in your Showcase, or its Product ID</label>
+    <input type="text" id="tt-prod-${a.job}" value="${esc(t.product || a.title || '')}">
+    <label>Link text shown on the video (max 30, no emoji)</label>
+    <input type="text" maxlength="30" id="tt-link-${a.job}" value="${esc(t.linkText || a.caption?.linkName || 'Bili na dito >>>')}">
+    <div class="row" style="margin-top:8px"><button class="btn small" data-tt="${a.job}" ${busy ? 'disabled title="Finish the open TikTok form first"' : ''}>Fill TikTok form</button>
+    <button class="btn ghost small" data-tt-mark="${a.job}">Already posted: skip</button></div>
+    <div class="muted" style="margin-top:6px">Fills video, caption, 5 hashtags, product link, AI label and schedule. You click Schedule.</div>`;
+}
+
+function bindCopy(root) {
+  root.querySelectorAll('[data-tt]').forEach((b) => b.onclick = async () => {
+    const j = b.dataset.tt;
+    const box = b.closest('.ad, #detail') || document;
+    const val = (id) => box.querySelector(`#${id}-${j}`)?.value || '';
+    try {
+      await api(`/api/jobs/${j}/tiktok`, { date: val('tt-date'), time: val('tt-time'), product: val('tt-prod'), linkText: val('tt-link') });
+      toast('Filling the TikTok form…'); lastSig = ''; await refresh();
+    } catch (e) { toast(e.message); }
+  });
+  root.querySelectorAll('[data-tt-done]').forEach((b) => b.onclick = async () => { try { await api(`/api/jobs/${b.dataset.ttDone}/tiktok-done`, {}); toast('Marked as scheduled'); lastSig = ''; await refresh(); } catch (e) { toast(e.message); } });
+  root.querySelectorAll('[data-tt-mark]').forEach((b) => b.onclick = async () => { try { await api(`/api/jobs/${b.dataset.ttMark}/tiktok-mark`, {}); toast('Marked: this video will be skipped'); lastSig = ''; await refresh(); } catch (e) { toast(e.message); } });
+  root.querySelectorAll('[data-tt-unmark]').forEach((b) => b.onclick = async () => { try { await api(`/api/jobs/${b.dataset.ttUnmark}/tiktok-unmark`, {}); lastSig = ''; await refresh(); } catch (e) { toast(e.message); } });
+  root.querySelectorAll('[data-tt-cancel]').forEach((b) => b.onclick = async () => { try { await api(`/api/jobs/${b.dataset.ttCancel}/tiktok-cancel`, {}); lastSig = ''; await refresh(); } catch (e) { toast(e.message); } });
+  root.querySelectorAll('[data-open]').forEach((b) => b.onclick = async () => {
+    try { await api(`/api/jobs/${b.dataset.open}/open`, { what: b.dataset.what }); toast('Opened in File Explorer'); } catch (e) { toast(e.message); }
+  });
+  root.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('Copied'); } catch { toast('Copy failed: select the text and copy it'); }
+  });
+  root.querySelectorAll('[data-caption]').forEach((b) => b.onclick = async () => {
+    try { await api(`/api/jobs/${b.dataset.caption}/caption`, {}); toast('Writing the caption…'); b.disabled = true; } catch (e) { toast(e.message); }
+  });
+}
+
+// ----- products view -----
+function renderProducts() {
+  const groups = {};
+  for (const j of overview.jobs) (groups[j.productKey] = groups[j.productKey] || []).push(j);
+  const html = Object.entries(groups).map(([key, ads]) => `<div class="card prod">
+    <h2><img src="${ads[0].product || ''}" alt="">${esc(ads[0].title)} <span class="muted">${ads.length} ad${ads.length > 1 ? 's' : ''}</span>
+      ${ads[0].driveFolder ? `<a class="muted" style="margin-left:auto" href="${ads[0].driveFolder}" target="_blank" rel="noopener">Drive folder</a>` : ''}</h2>
+    <div class="ads">${ads.map((a) => `<div class="ad">
+      <div class="row" style="justify-content:space-between"><b>${esc(a.job)}</b>${badge(a)}</div>
+      ${a.final ? `<video src="${a.final}" controls preload="metadata"></video>` : `<div class="ph">${esc(a.stageLabel)}</div>`}
+      ${tiktokBox(a)}
+      ${a.caption ? captionBox(a.caption) : a.final ? `<button class="btn ghost small" data-caption="${a.job}">Write caption + hashtags</button>` : ''}
+      <div class="row">${a.final ? `<button class="btn ghost small" data-open="${a.job}" data-what="final">Open file location</button>` : `<button class="btn ghost small" data-open="${a.job}" data-what="">Open ad folder</button>`}
+      ${a.drive?.length ? a.drive.map((u) => `<a href="${u.url}" target="_blank" rel="noopener">Open in Google Drive</a>`).join('') : ''}</div>
+    </div>`).join('')}</div></div>`).join('');
+  $('#products').innerHTML = html || '<div class="card empty">No products yet.</div>';
+  bindCopy($('#products'));
+}
+
+// ----- polling -----
+let lastSig = '';
+async function refresh() {
+  try { overview = await api('/api/overview'); } catch { return; }
+  if (!selected && overview.jobs[0]) selected = (overview.jobs.find((j) => ['running', 'waiting', 'queued', 'error'].includes(j.status)) || overview.jobs[0]).job;
+  renderList(); renderChars();
+  if (!$('#view-products').hidden) {
+    const sig = JSON.stringify([overview.tiktokHold, overview.jobs.map((j) => [j.job, j.status, !!j.caption, !!j.final, j.tiktok?.status, j.tiktok?.scheduled, j.tiktok?.manual])]);
+    if (sig !== lastSig) { lastSig = sig; renderProducts(); }
+  }
+  if (selected) {
+    const prev = detail && JSON.stringify([detail.tiktok, detail.status, detail.stage, detail.log, detail.clips?.map((c) => [c.video, c.ai?.ok]), detail.thumbs?.length, detail.final, !!detail.caption]);
+    try { detail = await api('/api/jobs/' + selected); } catch { return; }
+    const now = JSON.stringify([detail.tiktok, detail.status, detail.stage, detail.log, detail.clips?.map((c) => [c.video, c.ai?.ok]), detail.thumbs?.length, detail.final, !!detail.caption]);
+    const typing = document.activeElement?.id === 'redo-note' || document.querySelector('video:not([paused])') && [...document.querySelectorAll('video')].some((v) => !v.paused);
+    if (prev !== now && !typing) renderDetail();
+    else if (prev !== now && $('#log')) { $('#log').textContent = detail.log; }
+  }
+}
+try { if (localStorage.getItem('tab') === 'products') tab('products'); } catch {}
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

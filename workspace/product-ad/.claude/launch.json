@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "product-ad-studio",
+      "port": 5190,
+      "url": "http://localhost:5190"
+    },
+    {
+      "name": "product-ad-studio-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "web/server.mjs",
+        "--port",
+        "5191",
+        "--no-resume"
+      ],
+      "port": 5191
+    }
+  ]
+}

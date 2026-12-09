@@ -1,0 +1,14 @@
+{
+  "activity": "shapes",
+  "rounds": 5,
+  "items": [
+    { "id": "circle",    "shape": "circle",    "color": "#E53935", "voice": "Voice/shape_circle" },
+    { "id": "square",    "shape": "square",    "color": "#1E88E5", "voice": "Voice/shape_square" },
+    { "id": "triangle",  "shape": "triangle",  "color": "#43A047", "voice": "Voice/shape_triangle" },
+    { "id": "star",      "shape": "star",      "color": "#FBC02D", "voice": "Voice/shape_star" },
+    { "id": "heart",     "shape": "heart",     "color": "#D81B60", "voice": "Voice/shape_heart" },
+    { "id": "diamond",   "shape": "diamond",   "color": "#8E24AA", "voice": "Voice/shape_diamond" },
+    { "id": "rectangle", "shape": "rectangle", "color": "#FB8C00", "voice": "Voice/shape_rectangle" },
+    { "id": "oval",      "shape": "oval",      "color": "#00897B", "voice": "Voice/shape_oval" }
+  ]
+}

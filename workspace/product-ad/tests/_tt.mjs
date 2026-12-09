@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.connectOverCDP('http://127.0.0.1:9300');
+const ctx = b.contexts()[0];
+const p = await ctx.newPage();
+await p.goto('https://www.tiktok.com/tiktokstudio/content', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(9000);
+const t = await p.evaluate(() => document.body.innerText);
+console.log(t.slice(0, 2500));
+await p.screenshot({ path: 'C:/Users/User/AppData/Local/Temp/claude/84648475e69125fe/fcf3471a-d069-44b2-9204-eb3b09a03be1/scratchpad/tt.png' });
+await p.close(); await b.close().catch(()=>{});

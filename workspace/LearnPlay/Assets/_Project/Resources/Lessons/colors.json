@@ -1,0 +1,14 @@
+{
+  "activity": "colors",
+  "rounds": 5,
+  "items": [
+    { "id": "red",    "color": "#E53935", "voice": "Voice/color_red" },
+    { "id": "blue",   "color": "#1E88E5", "voice": "Voice/color_blue" },
+    { "id": "yellow", "color": "#FDD835", "voice": "Voice/color_yellow" },
+    { "id": "green",  "color": "#43A047", "voice": "Voice/color_green" },
+    { "id": "orange", "color": "#FB8C00", "voice": "Voice/color_orange" },
+    { "id": "purple", "color": "#8E24AA", "voice": "Voice/color_purple" },
+    { "id": "pink",   "color": "#F48FB1", "voice": "Voice/color_pink" },
+    { "id": "brown",  "color": "#795548", "voice": "Voice/color_brown" }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "flowUrl": "https://flow.google.com/",
+  "accounts": [
+    {
+      "id": "acc1",
+      "label": "Google account 1"
+    },
+    {
+      "id": "acc2",
+      "label": "Google account 2"
+    },
+    {
+      "id": "acc3",
+      "label": "Google account 3"
+    },
+    {
+      "id": "acc4",
+      "label": "Google account 4"
+    },
+    {
+      "id": "acc5",
+      "label": "Google account 5"
+    },
+    {
+      "id": "acc6",
+      "label": "Google account 6"
+    },
+    {
+      "id": "acc7",
+      "label": "Google account 7"
+    },
+    {
+      "id": "acc8",
+      "label": "Google account 8"
+    }
+  ],
+  "creditsPerAccount": 50,
+  "creditsPerClip": 15,
+  "flowSettings": {
+    "type": "Video",
+    "mode": "Ingredients",
+    "aspect": "9:16",
+    "model": "Omni 1.1 Flash",
+    "resolution": "720p",
+    "duration": "10s",
+    "count": "x1"
+  },
+  "delayChoicesSeconds": [
+    10,
+    30,
+    60
+  ],
+  "generationTimeoutMinutes": 12,
+  "dialogueWordLimit": {
+    "min": 17,
+    "max": 24
+  },
+  "assembly": {
+    "transition": "fade",
+    "transitionSeconds": 0.25,
+    "width": 1080,
+    "height": 1920,
+    "musicVolume": 0.18,
+    "duckMusicUnderVoice": true,
+    "loudnessLUFS": -14,
+    "cutDeadAir": true,
+    "thumbIntroSeconds": 0,
+    "joins": {
+      "_note": "Free (non-VIP) CapCut transitions, with the closest ffmpeg xfade for the MP4.",
+      "intro": {
+        "capcut": "闪白",
+        "xfade": "fadewhite",
+        "seconds": 0.4
+      },
+      "clips": [
+        {
+          "capcut": "推近",
+          "xfade": "zoomin",
+          "seconds": 0.4
+        },
+        {
+          "capcut": "向左",
+          "xfade": "slideleft",
+          "seconds": 0.35
+        }
+      ]
+    },
+    "backgroundMusic": false,
+    "_backgroundMusicNote": "false (user, 2026-11-27): every video, ads and character videos, has no background music.",
+    "_thumbIntroNote": "0 = the video starts on motion; viewers left at 0:02 while a 3s still thumbnail played (user, 2026-11-29). Set the TikTok cover in its cover picker instead."
+  },
+  "chainMode": "ingredients",
+  "_chainModeNote": "ingredients: every clip uses Ingredients mode (previous last frame + character + product + locked voice). Frames mode cannot take a voice, so it is not used while a voice is locked.",
+  "capcut": {
+    "builder": "C:/Users/User/.claude/skills/video-editor/scripts/capcut.py",
+    "python": "python",
+    "exe": "C:/Users/User/AppData/Local/CapCut/Apps/CapCut.exe",
+    "transition": "叠化",
+    "openAfterBuild": true
+  },
+  "drive": {
+    "rootFolder": "Product Ads",
+    "rootFolderId": "1KnxtUBZON3Iq6tEl_3PMFuN2kr01eAAT",
+    "_note": "Final videos go to the user main Google account (Chrome profile drive.profile, opened as account \"main\"; login main). Videos are over the 10 MB connector limit, so upload through drive.google.com in that profile. <rootFolder>/<product title>/<code>-prodN.mp4",
+    "profile": "Profile 9",
+    "enabled": false
+  },
+  "useLibraryVoice": false,
+  "watermark": {
+    "lines": [
+      "{handle}",
+      "Do not reupload"
+    ],
+    "opacity": 0.15,
+    "blur": 0,
+    "sizeDiv": 44,
+    "bandTop": 0.45,
+    "bandBottom": 0.56,
+    "_note": "burned into every final video (user, 2026-11-26); enabled: false turns it off",
+    "photoOpacity": 0.15
+  },
+  "_useLibraryVoice": "false = Flow's own default voice (user, 2026-11-26: sounds more natural); no library voice is attached and any left in the prompt box is removed. true = attach voices below.",
+  "voices": {
+    "female": "Zephyr",
+    "male": "Iapetus",
+    "_note": "Flow voice library names (same in every account). prompts.json character.flowVoice overrides."
+  },
+  "chromeBackground": true,
+  "_chromeBackgroundNote": "false (default): the Flow window stays on screen; it keeps working while you use other windows (Chrome starts with no-throttling flags). true: windows move off-screen while working. The website switch \"Run in background\" sets this.",
+  "tiktok": {
+    "profile": "Profile 10",
+    "uploadUrl": "https://www.tiktok.com/tiktokstudio/upload",
+    "_note": "TikTok posting account (login tiktok). The tool fills TikTok Studio (video, caption, hashtags, product link, schedule) and stops before the Schedule button: the user clicks it.",
+    "linkText": "Bili na dito >>>",
+    "_timeNote": "19:00 PHT: weekday evenings 7-10 PM are the most-cited best window for PH TikTok; replace with your own Analytics peak once known.",
+    "testTimes": [],
+    "_testNote": "A/B posting times alternate by day (viewers most active 6-7 AM, user 2026-11-29); [] = always defaultTime.",
+    "autoSchedule": true,
+    "_queueNote": "Posts: 30 min after approval, then 1 hour apart (user, 2026-12-02). No fixed times.",
+    "autoSince": "2026-12-02T05:05:42.207Z",
+    "linkAtViews": 1000,
+    "gapHours": 3,
+    "quietHours": [
+      0,
+      7
+    ],
+    "talkSoundDb": -16,
+    "paused": false
+  },
+  "promptStyle": "simple",
+  "_promptStyleNote": "simple (user, 2026-11-27): short plain prompt, one line per thing. \"full\" brings back the long rule-heavy prompt.",
+  "omniroute": {
+    "enabled": true,
+    "baseUrl": "http://localhost:20128",
+    "keyFile": ".omniroute.local.json",
+    "stickyMinutes": 60,
+    "_note": "Backup AI (user, 2026-11-27): when Claude hits its usage limit, the step runs again through OmniRoute. Key and models live in this app's own .env (OMNIROUTE_API_KEY, OMNIROUTE_MODEL=claude-free, OMNIROUTE_FAST_MODEL=claude-free), never here. Slow is fine (user): free and keeps running. stickyMinutes: how long OmniRoute stays first before Claude is tried again.",
+    "model": "claude-free",
+    "fastModel": "claude-free"
+  },
+  "parallelAds": 3,
+  "autoDailyMax": 15,
+  "instagram": {
+    "enabled": false,
+    "cta": "Available sa TikTok Shop ko 🛒",
+    "_note": "Reels via instagram.com in the posting Chrome profile, Share to Facebook ON; own 3 h line (user, 2026-12-03).",
+    "_stopped": "2026-12-04: user said stop IG & YT scheduling"
+  },
+  "youtube": {
+    "enabled": false,
+    "cta": "Available sa TikTok Shop ko 🛒",
+    "_note": "Shorts via YouTube Studio, scheduled at the TikTok slot time (user, 2026-12-03).",
+    "_stopped": "2026-12-04: user said stop IG & YT scheduling"
+  },
+  "daily": {
+    "paused": false
+  },
+  "niche": {
+    "auto": true,
+    "autoComment": true,
+    "autoPerDay": 9,
+    "commentsPerDay": 9
+  }
+}

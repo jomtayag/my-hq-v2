@@ -1,0 +1,6 @@
+{
+  "projects": [
+    { "name": "workspace", "path": "C:\\laragon\\www\\my-hq-v2\\workspace" },
+    { "name": "craft-anything", "path": "C:\\laragon\\www\\craft-anything" }
+  ]
+}

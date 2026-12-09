@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "product-ad-studio",
+      "port": 5190,
+      "url": "http://localhost:5190"
+    }
+  ]
+}
